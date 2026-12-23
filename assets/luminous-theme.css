@@ -1407,9 +1407,22 @@ th, td {
   font-weight: 600;
   background: rgba(22, 22, 24, 0.92);
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   color: #ffffff;
   padding: 13px 24px;
   box-shadow: 0 18px 42px -12px rgba(18, 19, 22, 0.42);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(-50%, 110px, 0);
+  transition: transform 360ms var(--ease-silky), opacity 280ms var(--ease-silky), visibility 0s linear 360ms;
+}
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(-50%, 0, 0);
+  transition: transform 360ms var(--ease-silky), opacity 280ms var(--ease-silky), visibility 0s;
 }
 
 .owner-fab {
@@ -1579,6 +1592,14 @@ th, td {
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .toast {
+    left: 16px;
+    right: 16px;
+    transform: translate3d(0, 110px, 0);
+  }
+  .toast.show {
+    transform: translate3d(0, 0, 0);
   }
 }
 
