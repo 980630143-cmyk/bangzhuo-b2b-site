@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { UI_COPY, type Lang } from '../data/i18n';
 import { siteConfig } from '../config/siteConfig';
+import { routeToHash, type Route } from '../hooks/useRouter';
 import { BrandMark, IconClipboard, IconClose, IconMenu } from './Icons';
 
 interface HeaderProps {
   lang: Lang;
+  route: Route;
+  onNavigate: (next: Route) => void;
   onToggleLang: (next: Lang) => void;
   quoteCount: number;
   scrollProgress: number;
@@ -13,6 +16,8 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({
   lang,
+  route,
+  onNavigate,
   onToggleLang,
   quoteCount,
   scrollProgress,
@@ -22,23 +27,60 @@ export const Header: React.FC<HeaderProps> = ({
   const [scrolled, setScrolled] = useState(false);
   const t = UI_COPY[lang];
 
+  // Dark translucent header on dark-hero pages (Home & Technology);
+  // Crisp alabaster glass header on light inner pages (Products, Detail, OEM, RFQ)
+  const isDarkHeroPage = route.page === 'home' || route.page === 'technology';
+  const themeClass = isDarkHeroPage ? 'theme-dark' : 'theme-light';
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [route.page]);
 
-  const navItems = [
-    { href: '#catalog', label: t.nav.products },
-    { href: '#technology', label: t.nav.technology },
-    { href: '#oem', label: t.nav.oem },
-    { href: '#factory', label: t.nav.factory },
-    { href: '#rfq', label: t.nav.rfq },
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [route]);
+
+  const navItems: Array<{ target: Route; label: string; active: boolean }> = [
+    {
+      target: { page: 'home' },
+      label: lang === 'en' ? 'Home' : '首页',
+      active: route.page === 'home',
+    },
+    {
+      target: { page: 'products' },
+      label: t.nav.products,
+      active: route.page === 'products' || route.page === 'product-detail',
+    },
+    {
+      target: { page: 'technology' },
+      label: t.nav.technology,
+      active: route.page === 'technology',
+    },
+    {
+      target: { page: 'oem' },
+      label: lang === 'en' ? 'OEM & Factory' : 'OEM 与工厂',
+      active: route.page === 'oem',
+    },
+    {
+      target: { page: 'rfq' },
+      label: t.nav.rfq,
+      active: route.page === 'rfq',
+    },
   ];
 
+  const handleLinkClick = (e: React.MouseEvent, target: Route) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    onNavigate(target);
+  };
+
   return (
-    <header className={`site-header ${scrolled || mobileOpen ? 'is-scrolled' : ''}`}>
+    <header
+      className={`site-header ${themeClass} ${scrolled || mobileOpen ? 'is-scrolled' : ''}`}
+    >
       <div
         className="scroll-progress-bar"
         aria-hidden="true"
@@ -48,7 +90,12 @@ export const Header: React.FC<HeaderProps> = ({
         {t.skipToContent}
       </a>
       <div className="container header-inner">
-        <a href="#top" className="brand-lockup" aria-label={`${siteConfig.brandName} Home`}>
+        <a
+          href={routeToHash({ page: 'home' })}
+          className="brand-lockup"
+          aria-label={`${siteConfig.brandName} Home`}
+          onClick={(e) => handleLinkClick(e, { page: 'home' })}
+        >
           <BrandMark size={26} />
           <span className="brand-wordmark">
             <strong>{siteConfig.brandName}</strong>
@@ -58,7 +105,13 @@ export const Header: React.FC<HeaderProps> = ({
 
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
+            <a
+              key={item.label}
+              href={routeToHash(item.target)}
+              className={`nav-link ${item.active ? 'is-active' : ''}`}
+              aria-current={item.active ? 'page' : undefined}
+              onClick={(e) => handleLinkClick(e, item.target)}
+            >
               {item.label}
             </a>
           ))}
@@ -123,11 +176,12 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="container mobile-nav-list">
           {navItems.map((item) => (
             <a
-              key={item.href}
-              href={item.href}
+              key={item.label}
+              href={routeToHash(item.target)}
               tabIndex={mobileOpen ? 0 : -1}
-              className="mobile-nav-link"
-              onClick={() => setMobileOpen(false)}
+              className={`mobile-nav-link ${item.active ? 'is-active' : ''}`}
+              aria-current={item.active ? 'page' : undefined}
+              onClick={(e) => handleLinkClick(e, item.target)}
             >
               {item.label}
             </a>

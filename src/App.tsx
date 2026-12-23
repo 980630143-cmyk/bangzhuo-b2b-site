@@ -1,34 +1,52 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Lang } from './data/i18n';
-import type { Product } from './data/products';
+import { PRODUCTS, type Product } from './data/products';
+import { useRouter } from './hooks/useRouter';
 import { useScrollMetrics } from './hooks/useScrollMotion';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { CatalogSection } from './components/CatalogSection';
-import { TechnologySection } from './components/TechnologySection';
-import { OemFactorySection } from './components/OemFactorySection';
-import { RfqSection, type QuoteItem } from './components/RfqSection';
-import { ProductModal } from './components/ProductModal';
 import { QuoteDrawer } from './components/QuoteDrawer';
 import { Footer } from './components/Footer';
 import { IconCheck } from './components/Icons';
+import type { QuoteItem } from './components/RfqSection';
+import { HomePage } from './pages/HomePage';
+import { ProductsPage } from './pages/ProductsPage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
+import { TechnologyPage } from './pages/TechnologyPage';
+import { OemPage } from './pages/OemPage';
+import { RfqPage } from './pages/RfqPage';
 
 const STORAGE_LANG_KEY = 'bangzhuo_lang';
 const STORAGE_QUOTE_KEY = 'bangzhuo_quote_skus';
 
 export function App() {
+  const { route, navigate } = useRouter();
+
   const [lang, setLang] = useState<Lang>(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_LANG_KEY);
       if (saved === 'en' || saved === 'zh') return saved;
     } catch {
-      // Ignore storage access errors in restricted contexts
+      // Ignore storage access errors
     }
     return 'en';
   });
 
-  const [quoteItems, setQuoteItems] = useState<QuoteItem[]>([]);
-  const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  const [quoteItems, setQuoteItems] = useState<QuoteItem[]>(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_QUOTE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw) as Array<{ sku: string; qty: number }>;
+      return parsed
+        .map((entry) => {
+          const found = PRODUCTS.find((p) => p.sku === entry.sku);
+          return found ? { product: found, qty: Math.max(1, entry.qty || found.moq) } : null;
+        })
+        .filter((x): x is QuoteItem => x !== null);
+    } catch {
+      return [];
+    }
+  });
+
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimer = useRef<number | null>(null);
@@ -49,16 +67,44 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    document.title =
-      lang === 'zh'
-        ? 'BANGZHUO 汉中邦卓科技 | 非牛顿流体慢回弹吸能护具 OEM/ODM 源头工厂'
-        : 'BANGZHUO Impact Armor | Viscoelastic Non-Newtonian Soft Armor OEM/ODM Manufacturer';
+    const pageTitleMap: Record<string, { en: string; zh: string }> = {
+      home: {
+        en: 'BANGZHUO Impact Lab | Viscoelastic Soft Armor B2B Manufacturer',
+        zh: 'BANGZHUO 汉中邦卓科技 | 非牛顿流体慢回弹吸能护具 OEM/ODM 源头工厂',
+      },
+      products: {
+        en: 'B2B Product Catalog | BANGZHUO Impact Lab',
+        zh: '产品中心 | BANGZHUO 汉中邦卓科技',
+      },
+      technology: {
+        en: 'BZ-Flex™ Impact Technology | BANGZHUO Impact Lab',
+        zh: 'BZ-Flex™ 吸能科技 | BANGZHUO 汉中邦卓科技',
+      },
+      oem: {
+        en: 'OEM / ODM & Factory | BANGZHUO Impact Lab',
+        zh: 'OEM / ODM 与工厂实力 | BANGZHUO 汉中邦卓科技',
+      },
+      rfq: {
+        en: 'Request Quote & Samples (RFQ) | BANGZHUO Impact Lab',
+        zh: '在线询盘与索样（RFQ） | BANGZHUO 汉中邦卓科技',
+      },
+    };
+
+    if (route.page === 'product-detail') {
+      const prod = PRODUCTS.find((p) => p.sku === route.sku);
+      document.title = prod
+        ? `${prod.sku} ${prod.name[lang]} | BANGZHUO`
+        : pageTitleMap.products[lang];
+    } else {
+      document.title = pageTitleMap[route.page]?.[lang] ?? pageTitleMap.home[lang];
+    }
+
     try {
       window.localStorage.setItem(STORAGE_LANG_KEY, lang);
     } catch {
       // Ignore storage errors
     }
-  }, [lang]);
+  }, [lang, route]);
 
   useEffect(() => {
     try {
@@ -75,6 +121,9 @@ export function App() {
     () => new Set(quoteItems.map((item) => item.product.sku)),
     [quoteItems]
   );
+
+  const getQty = (sku: string) =>
+    quoteItems.find((i) => i.product.sku === sku)?.qty ?? 0;
 
   const handleToggleQuote = (product: Product) => {
     setQuoteItems((prev) => {
@@ -127,53 +176,71 @@ export function App() {
     setQuoteItems((prev) => prev.filter((i) => i.product.sku !== sku));
   };
 
-  const scrollToRfq = () => {
-    const el = document.getElementById('rfq');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const activeQty = activeProduct
-    ? quoteItems.find((i) => i.product.sku === activeProduct.sku)?.qty ?? 0
-    : 0;
+  const routeKey =
+    route.page === 'product-detail'
+      ? `detail-${route.sku}`
+      : route.page === 'products'
+        ? `products-${route.category ?? 'all'}`
+        : route.page;
 
   return (
     <div className="app-shell">
       <Header
         lang={lang}
+        route={route}
+        onNavigate={navigate}
         onToggleLang={setLang}
         quoteCount={quoteItems.length}
         scrollProgress={scrollProgress}
         onOpenDrawer={() => setDrawerOpen(true)}
       />
 
-      <main id="main-content">
-        <Hero lang={lang} scrollY={scrollY} />
-        <CatalogSection
-          lang={lang}
-          quoteSkus={quoteSkuSet}
-          onSelectProduct={setActiveProduct}
-          onToggleQuote={handleToggleQuote}
-        />
-        <TechnologySection lang={lang} />
-        <OemFactorySection lang={lang} />
-        <RfqSection
-          lang={lang}
-          quoteItems={quoteItems}
-          onUpdateQty={handleUpdateQty}
-          onRemoveItem={handleRemoveItem}
-        />
+      <main id="main-content" key={routeKey}>
+        {route.page === 'home' && (
+          <HomePage
+            lang={lang}
+            scrollY={scrollY}
+            quoteSkus={quoteSkuSet}
+            onNavigate={navigate}
+            onToggleQuote={handleToggleQuote}
+          />
+        )}
+        {route.page === 'products' && (
+          <ProductsPage
+            lang={lang}
+            initialCategory={route.category}
+            quoteSkus={quoteSkuSet}
+            onNavigate={navigate}
+            onToggleQuote={handleToggleQuote}
+          />
+        )}
+        {route.page === 'product-detail' && (
+          <ProductDetailPage
+            sku={route.sku}
+            lang={lang}
+            quoteSkus={quoteSkuSet}
+            getQty={getQty}
+            onNavigate={navigate}
+            onAddOrUpdate={handleAddOrUpdateQuote}
+            onToggleQuote={handleToggleQuote}
+          />
+        )}
+        {route.page === 'technology' && (
+          <TechnologyPage lang={lang} onNavigate={navigate} />
+        )}
+        {route.page === 'oem' && <OemPage lang={lang} onNavigate={navigate} />}
+        {route.page === 'rfq' && (
+          <RfqPage
+            lang={lang}
+            quoteItems={quoteItems}
+            onNavigate={navigate}
+            onUpdateQty={handleUpdateQty}
+            onRemoveItem={handleRemoveItem}
+          />
+        )}
       </main>
 
-      <Footer lang={lang} />
-
-      <ProductModal
-        product={activeProduct}
-        lang={lang}
-        currentQty={activeQty}
-        onClose={() => setActiveProduct(null)}
-        onAddOrUpdate={handleAddOrUpdateQuote}
-        onGoToRfq={scrollToRfq}
-      />
+      <Footer lang={lang} onNavigate={navigate} />
 
       <QuoteDrawer
         open={drawerOpen}
@@ -183,7 +250,7 @@ export function App() {
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
         onClearAll={() => setQuoteItems([])}
-        onProceedToRfq={scrollToRfq}
+        onProceedToRfq={() => navigate({ page: 'rfq' })}
       />
 
       <div
