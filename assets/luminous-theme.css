@@ -210,41 +210,9 @@ html[lang="zh-TW"] h3 {
   }
 }
 
-.view-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 22px;
-  padding: 8px 18px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.84);
-  border: 1px solid var(--line-soft);
-  color: var(--ink-2);
-  font-size: 13.5px;
-  font-weight: 500;
-  box-shadow: var(--shadow-xs);
-  transition: transform 280ms var(--ease-silky), background-color 260ms var(--ease-silky), color 260ms var(--ease-silky), box-shadow 280ms var(--ease-silky);
-}
-.view-back:hover {
-  text-decoration: none;
-  background: #ffffff;
-  color: var(--ink);
-  transform: translate3d(-3px, 0, 0);
-  box-shadow: var(--shadow-sm);
-}
-
 /* ==========================================================================
-   Topbar, Scroll Progress Line & Auto-Refining Frosted Pearl Header
+   Scroll Progress Line & Single-Row Frosted Pearl Header
    ========================================================================== */
-.topbar {
-  background: linear-gradient(90deg, #1a1a1e 0%, #24211d 50%, #1a1a1e 100%);
-  color: rgba(248, 246, 241, 0.82);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: none;
-  padding: 8px 16px;
-}
 
 .site-header {
   position: sticky;
@@ -485,42 +453,6 @@ html[lang="zh-TW"] h3 {
   background: var(--ink);
 }
 
-/* Category Sub-Strip: centered at rest, smoothly glides shut on scroll! */
-.cat-strip,
-.site-header.scrolled .cat-strip {
-  background: rgba(245, 244, 240, 0.52);
-  border-top: 1px solid var(--line-soft);
-  max-height: 46px;
-  opacity: 1;
-  overflow: hidden;
-}
-.site-header.scrolled .cat-strip {
-  max-height: 0;
-  opacity: 0;
-  border-top-color: transparent;
-  pointer-events: none;
-}
-.cat-strip-in {
-  max-width: var(--rail-max);
-  justify-content: center;
-  gap: 6px;
-  padding: 6px var(--rail-gutter);
-}
-.cat-strip a,
-.site-header.scrolled .cat-strip a {
-  color: var(--ink-2);
-  font-size: 12.5px;
-  font-weight: 500;
-  padding: 5px 13px;
-  border-radius: 999px;
-}
-.cat-strip a:hover,
-.site-header.scrolled .cat-strip a:hover {
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink);
-  box-shadow: var(--shadow-xs);
-}
-
 /* ==========================================================================
    Silky Pill & Tactile Spring Buttons
    ========================================================================== */
@@ -592,7 +524,7 @@ html[lang="zh-TW"] h3 {
 }
 
 .hero-grid {
-  min-height: max(610px, calc(100svh - 134px));
+  min-height: max(640px, calc(100svh - 68px));
 }
 
 .hero-media img.hc-fg {
@@ -614,7 +546,7 @@ html[lang="zh-TW"] h3 {
   margin: 0 auto;
   left: 0;
   right: 0;
-  padding: 68px var(--rail-gutter) 64px;
+  padding: 72px var(--rail-gutter) 72px;
 }
 
 .rise {
@@ -643,9 +575,9 @@ html[lang="zh-TW"] h3 {
 
 .masthead h1 {
   color: #ffffff;
-  font-size: clamp(40px, 4.5vw, 68px) !important;
+  font-size: clamp(42px, 4.7vw, 72px) !important;
   font-weight: 600;
-  line-height: 1.07 !important;
+  line-height: 1.06 !important;
   letter-spacing: -0.036em;
   text-transform: none;
   max-width: 13ch;
@@ -660,14 +592,14 @@ html[lang="zh-TW"] h3 {
 
 .masthead .lede {
   color: rgba(248, 246, 241, 0.8);
-  font-size: clamp(15px, 1.22vw, 17.5px);
+  font-size: clamp(15.5px, 1.25vw, 18px);
   line-height: 1.68;
   max-width: 50ch;
 }
 
 .masthead .hero-actions {
-  margin-top: 32px;
-  gap: 12px;
+  margin-top: 34px;
+  gap: 14px;
 }
 
 /* Luminous Pearl Primary CTA */
@@ -675,7 +607,7 @@ html[lang="zh-TW"] h3 {
   background: #ffffff;
   color: #161618;
   border-color: #ffffff;
-  padding: 14px 30px;
+  padding: 14px 32px;
   box-shadow: 0 16px 38px -10px rgba(0, 0, 0, 0.45);
 }
 .masthead .btn-amber:hover {
@@ -701,48 +633,13 @@ html[lang="zh-TW"] h3 {
   border-color: rgba(255, 255, 255, 0.48);
 }
 
-.masthead .trust-row {
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  color: rgba(248, 246, 241, 0.76);
-  font-weight: 500;
-  font-size: 13.5px;
-  gap: 8px 26px;
-  margin-top: 36px;
-  padding-top: 18px;
-}
-
-/* Smoked dark frosted glass hero placard — never competes with the white CTA pill */
-.hc-slide .hero-chip {
-  right: max(40px, calc((100vw - var(--rail-max)) / 2 + 40px));
-  bottom: 58px;
-  background: rgba(22, 22, 26, 0.58);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 18px;
-  box-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  padding: 14px 20px;
-  color: #ffffff;
-}
-.hc-slide .hero-chip b {
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 14px;
-}
-.hc-slide .hero-chip span {
-  color: rgba(228, 195, 161, 0.88);
-  font-size: 12px;
-  display: block;
-  margin-top: 2px;
-}
-
 /* ==========================================================================
-   Search Strip — Unified 1380px Rail, Balanced Proportions
+   Search Strip — Slim Apple Spotlight Floating Bar
    ========================================================================== */
 .search-strip {
   background: transparent;
   border-bottom: none;
-  padding: 36px var(--rail-gutter) 8px;
+  padding: 34px var(--rail-gutter) 4px;
 }
 
 .search-strip .search-card {
@@ -752,27 +649,22 @@ html[lang="zh-TW"] h3 {
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.96);
-  border-radius: 26px !important;
+  border-radius: 24px !important;
   box-shadow: var(--shadow);
-  padding: 30px 36px;
-  gap: 36px;
+  padding: 24px 32px;
+  gap: 28px;
   align-items: center;
 }
 
 .search-strip .search-txt {
-  flex: 0 1 38%;
+  flex: 0 0 auto;
 }
 .search-strip .search-card h2 {
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 600;
-  letter-spacing: -0.024em;
+  letter-spacing: -0.022em;
   color: var(--ink);
-  margin-bottom: 6px;
-}
-.search-strip .search-txt p {
-  color: var(--ink-3);
-  font-size: 14px;
-  line-height: 1.62;
+  margin: 0;
 }
 
 .search-strip .search-box {
@@ -800,7 +692,7 @@ html[lang="zh-TW"] h3 {
 
 .quick-chips {
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .search-strip .chip,
@@ -833,7 +725,7 @@ html[lang="zh-TW"] h3 {
    Popular Categories — Unified 1380px Rail, Silky Drag & Elevation
    ========================================================================== */
 .kx-cats {
-  padding-top: 68px;
+  padding-top: 64px;
   padding-bottom: 12px;
 }
 
@@ -849,6 +741,9 @@ html[lang="zh-TW"] h3 {
 
 .tiles-head {
   gap: 24px;
+}
+.tiles-head:not(.is-scrollable) .tiles-nav {
+  display: none;
 }
 
 .tiles-nav {
@@ -940,86 +835,12 @@ html[lang="zh-TW"] h3 {
 }
 
 /* ==========================================================================
-   Photo Band & 3 Feature Strips — Exact 1380px Alignment
+   3 Feature Strips — Cleanly Spaced Directly Below Popular Categories
    ========================================================================== */
-.photo-band {
-  position: relative;
-  margin: 56px auto 0 !important;
-  width: min(calc(var(--rail-max) - var(--rail-gutter) * 2), calc(100% - var(--rail-gutter) * 2)) !important;
-  max-width: calc(var(--rail-max) - var(--rail-gutter) * 2) !important;
-  border-radius: 26px !important;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: var(--shadow);
-  background: #17171a;
-}
-
-.photo-band::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(16, 16, 19, 0.04) 0%, rgba(16, 16, 19, 0.14) 50%, rgba(16, 16, 19, 0.64) 100%);
-  pointer-events: none;
-}
-
-.photo-band img {
-  transition: transform 960ms var(--ease-silky);
-}
-.photo-band:hover img {
-  transform: scale(1.03);
-}
-
-.photo-band-cap {
-  left: 34px;
-  bottom: 32px;
-  z-index: 3;
-  max-width: 520px;
-  background: rgba(20, 20, 24, 0.54);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 20px;
-  padding: 24px 28px;
-  text-shadow: none;
-  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.36);
-}
-
-.pb-kicker {
-  color: #e4c3a1;
-  font-size: 11px;
-  letter-spacing: 0.18em;
-}
-.pb-line {
-  text-transform: none;
-  font-weight: 500;
-  font-size: clamp(18px, 1.75vw, 23px);
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  margin: 8px 0 14px;
-}
-.pb-link {
-  display: inline-block;
-  text-transform: none;
-  letter-spacing: 0.01em;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #ffffff;
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.65);
-  padding-bottom: 3px;
-  transition: border-color 240ms var(--ease-silky), color 240ms var(--ease-silky), transform 280ms var(--ease-silky);
-}
-.pb-link:hover {
-  border-bottom-color: #e4c3a1;
-  color: #e4c3a1;
-  transform: translate3d(3px, 0, 0);
-}
-
-/* 3 Feature Strips aligned to the exact same 1380px rail */
 .kx-strips,
 .section-dark.kx-strips {
   background: transparent !important;
-  padding: 20px 0 0 !important;
+  padding: 48px 0 0 !important;
   margin-top: 0;
   border: none;
 }
@@ -1030,7 +851,7 @@ html[lang="zh-TW"] h3 {
 }
 
 .kx-strips .strip-grid {
-  gap: 18px;
+  gap: 20px;
 }
 
 .kx-strips .strip {
@@ -1877,12 +1698,6 @@ th, td {
   .search-strip {
     padding: 24px var(--rail-gutter) 4px;
   }
-  .photo-band {
-    width: calc(100% - var(--rail-gutter) * 2) !important;
-  }
-  .hc-slide .hero-chip {
-    right: 28px;
-  }
 }
 
 @media (max-width: 820px) {
@@ -1913,35 +1728,29 @@ th, td {
     border-bottom: 1px solid var(--line-soft);
     color: var(--ink);
   }
-  .cat-strip-in {
-    justify-content: flex-start;
-    padding: 6px 20px;
+  .hero-grid {
+    min-height: max(560px, calc(100svh - 56px)) !important;
   }
   .hero-media img.hc-fg {
     transform: none !important;
   }
   .hero-copy {
-    padding: 28px 20px 32px !important;
-  }
-  .hc-slide .hero-chip {
-    right: 12px;
-    top: 12px;
-    bottom: auto;
+    padding: 28px 20px 36px !important;
   }
   .search-strip {
     padding: 20px 16px 0;
   }
   .search-strip .search-card {
-    padding: 22px 18px;
+    padding: 20px 18px;
     border-radius: 20px !important;
-    gap: 16px;
+    gap: 14px;
   }
   .search-strip .search-box {
     border-radius: 16px !important;
     padding: 5px 5px 5px 14px;
   }
   .kx-cats {
-    padding-top: 52px;
+    padding-top: 48px;
   }
   .kx-cats .container {
     padding: 0;
@@ -1961,20 +1770,8 @@ th, td {
     min-height: 0;
     font-size: 14px;
   }
-  .photo-band {
-    width: calc(100% - 32px) !important;
-    margin: 28px 16px 0 !important;
-    border-radius: 20px !important;
-  }
-  .photo-band-cap {
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
-    padding: 16px 18px;
-    border-radius: 16px;
-  }
   .section.kx-strips {
-    padding: 16px 16px 26px !important;
+    padding: 28px 16px 16px !important;
   }
   .kx-strips .container {
     padding: 0;

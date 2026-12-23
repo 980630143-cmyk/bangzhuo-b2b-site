@@ -46,8 +46,23 @@
   });
   updateScrollEffects();
 
-  /* Desktop mouse drag-to-scroll for Popular Categories carousel */
+  /* Desktop mouse drag-to-scroll & smart overflow arrows for Popular Categories */
   var tiles = document.querySelector('.kx-cats .tiles');
+  var tilesHead = document.querySelector('.kx-cats .tiles-head');
+  function syncTilesOverflow() {
+    if (!tiles || !tilesHead) return;
+    var overflows = tiles.scrollWidth > tiles.clientWidth + 4;
+    tilesHead.classList.toggle('is-scrollable', overflows);
+    tiles.style.cursor = overflows && !reduced ? 'grab' : 'auto';
+  }
+  if (tiles) {
+    syncTilesOverflow();
+    window.addEventListener('resize', syncTilesOverflow, { passive: true });
+    window.addEventListener('load', syncTilesOverflow, { passive: true });
+    window.addEventListener('hashchange', function () {
+      setTimeout(syncTilesOverflow, 60);
+    });
+  }
   if (tiles && !reduced) {
     var down = false;
     var startX = 0;
