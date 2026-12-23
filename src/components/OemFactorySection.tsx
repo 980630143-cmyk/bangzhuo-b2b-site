@@ -17,7 +17,10 @@ export const OemFactorySection: React.FC<OemFactorySectionProps> = ({ lang }) =>
         className={`container reveal-group ${visible ? 'is-visible' : ''}`}
       >
         <div className="section-header">
-          <h2 className="section-title">{t.heading}</h2>
+          <span className="index-code">
+            01 / {lang === 'en' ? 'MANUFACTURING & OEM' : '源头智造与 OEM 体系'}
+          </span>
+          <h1 className="section-title">{t.heading}</h1>
           <p className="section-lead">{t.lead}</p>
         </div>
 

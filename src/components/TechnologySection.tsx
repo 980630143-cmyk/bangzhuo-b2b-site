@@ -29,7 +29,10 @@ export const TechnologySection: React.FC<TechnologySectionProps> = ({ lang }) =>
         className={`container reveal-group ${visible ? 'is-visible' : ''}`}
       >
         <div className="section-header section-header-dark">
-          <h2 className="section-title">{t.heading}</h2>
+          <span className="index-code index-code-dark">
+            01 / {lang === 'en' ? 'NON-NEWTONIAN PHYSICS' : '非牛顿流体力学工程'}
+          </span>
+          <h1 className="section-title">{t.heading}</h1>
           <p className="section-lead">{t.lead}</p>
         </div>
 
@@ -101,7 +104,7 @@ export const TechnologySection: React.FC<TechnologySectionProps> = ({ lang }) =>
                     <stop offset="100%" stopColor="#E56B2B" stopOpacity="0" />
                   </radialGradient>
                 </defs>
-                <rect x="0" y="0" width="520" height="156" fill="#0F1216" rx="12" />
+                <rect x="0" y="0" width="520" height="156" fill="#0F1216" rx="0" />
                 {mode === 'rest' ? (
                   <g className="polymer-wave-group">
                     <path
@@ -134,7 +137,7 @@ export const TechnologySection: React.FC<TechnologySectionProps> = ({ lang }) =>
                   </g>
                 ) : (
                   <g className="polymer-lock-group">
-                    <rect x="0" y="0" width="520" height="156" fill="url(#impactGlow)" rx="12" />
+                    <rect x="0" y="0" width="520" height="156" fill="url(#impactGlow)" rx="0" />
                     <circle cx="260" cy="64" r="26" fill="none" stroke="#E56B2B" strokeWidth="1.25" className="impact-ripple ripple-1" />
                     <circle cx="260" cy="64" r="54" fill="none" stroke="#E56B2B" strokeWidth="1" className="impact-ripple ripple-2" />
                     <line x1="260" y1="10" x2="260" y2="44" stroke="#F49A64" strokeWidth="2.75" strokeLinecap="round" />

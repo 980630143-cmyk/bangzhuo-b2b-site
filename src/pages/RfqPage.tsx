@@ -31,8 +31,10 @@ export const RfqPage: React.FC<RfqPageProps> = ({
             <a href={routeToHash({ page: 'home' })} onClick={(e) => go(e, { page: 'home' })}>
               {lang === 'en' ? 'Home' : '首页'}
             </a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{UI_COPY[lang].nav.rfq}</span>
+            <span className="crumb-pair">
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{UI_COPY[lang].nav.rfq}</span>
+            </span>
           </nav>
         </div>
       </div>

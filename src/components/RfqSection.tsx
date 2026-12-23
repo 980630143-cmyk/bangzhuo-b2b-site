@@ -106,7 +106,10 @@ export const RfqSection: React.FC<RfqSectionProps> = ({
     <section id="rfq" className="section section-light">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-title">{t.heading}</h2>
+          <span className="index-code">
+            01 / {lang === 'en' ? 'DIRECT FACTORY RFQ' : '源头工厂在线询盘'}
+          </span>
+          <h1 className="section-title">{t.heading}</h1>
           <p className="section-lead">{t.lead}</p>
         </div>
 

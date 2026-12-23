@@ -22,8 +22,10 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({ lang, onNavigate
             <a href={routeToHash({ page: 'home' })} onClick={(e) => go(e, { page: 'home' })}>
               {lang === 'en' ? 'Home' : '首页'}
             </a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{UI_COPY[lang].nav.technology}</span>
+            <span className="crumb-pair">
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{UI_COPY[lang].nav.technology}</span>
+            </span>
           </nav>
         </div>
       </div>
@@ -34,6 +36,9 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({ lang, onNavigate
         <div className="container">
           <div className="home-cta-band home-cta-band-dark">
             <div className="home-cta-copy">
+              <span className="index-code index-code-dark">
+                02 / {lang === 'en' ? 'LAB SAMPLE EVALUATION' : '实验室实物样片评估'}
+              </span>
               <h2 className="section-title">
                 {lang === 'en'
                   ? 'Evaluate BZ-Flex™ Samples in Your Own Lab.'
@@ -51,11 +56,12 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({ lang, onNavigate
                 className="btn btn-luminous"
                 onClick={(e) => go(e, { page: 'rfq' })}
               >
-                {lang === 'en' ? 'Request Material Samples' : '申请吸能样片'}
+                <span>{lang === 'en' ? 'Request Material Samples' : '申请吸能样片'}</span>
+                <span className="btn-arrow" aria-hidden="true">→</span>
               </a>
               <a
                 href={routeToHash({ page: 'products', category: 'armor-inserts' })}
-                className="btn btn-glass-dark"
+                className="btn btn-line-dark"
                 onClick={(e) => go(e, { page: 'products', category: 'armor-inserts' })}
               >
                 {lang === 'en' ? 'Browse Armor Inserts' : '浏览护甲内胆系列'}

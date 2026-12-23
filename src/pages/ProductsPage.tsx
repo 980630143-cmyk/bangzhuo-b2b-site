@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { CATEGORY_META, PRODUCTS, type Product, type ProductCategory } from '../data/products';
 import { UI_COPY, type Lang } from '../data/i18n';
 import { routeToHash, type Route } from '../hooks/useRouter';
-import { IconCheck, IconPlus, IconSearch } from '../components/Icons';
+import { IconSearch } from '../components/Icons';
 
 interface ProductsPageProps {
   lang: Lang;
@@ -87,12 +87,14 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             <a href={routeToHash({ page: 'home' })} onClick={(e) => go(e, { page: 'home' })}>
               {lang === 'en' ? 'Home' : '首页'}
             </a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{UI_COPY[lang].nav.products}</span>
+            <span className="crumb-pair">
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{UI_COPY[lang].nav.products}</span>
+            </span>
           </nav>
 
-          <div className="catalog-head-split">
-            <div className="section-header">
+          <div className="swiss-12 inner-hero-grid">
+            <div className="col-span-8">
               <h1 className="inner-page-title">
                 {activeCategory === 'all' ? t.heading : CATEGORY_META[activeCategory][lang]}
               </h1>
@@ -104,10 +106,12 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                     : CATEGORY_META[activeCategory].descZh}
               </p>
             </div>
-            <p className="catalog-count-readout" aria-live="polite">
-              {t.showingPrefix} <strong>{filteredProducts.length}</strong> / {PRODUCTS.length}{' '}
-              {t.showingSuffix}
-            </p>
+            <div className="col-span-4 inner-hero-aside">
+              <p className="mono-metric catalog-count-readout" aria-live="polite">
+                {String(filteredProducts.length).padStart(2, '0')} / {PRODUCTS.length}{' '}
+                {lang === 'en' ? 'SKUS INDEXED' : '款在库型号'}
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -133,7 +137,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                     onClick={() => handleSelectCategory(cat)}
                   >
                     <span>{label}</span>
-                    <span className="cat-count">{count}</span>
+                    <span className="mono-metric cat-count">{String(count).padStart(2, '0')}</span>
                   </button>
                 );
               })}
@@ -167,7 +171,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               <div className="search-wrap">
                 <label className="search-field">
                   <span className="sr-only">{t.searchPlaceholder}</span>
-                  <IconSearch size={16} className="search-icon" />
+                  <IconSearch size={15} className="search-icon" />
                   <input
                     type="search"
                     value={query}
@@ -193,82 +197,63 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               </button>
             </div>
           ) : (
-            <div className="product-grid">
+            <div className="gallery-grid">
               {filteredProducts.map((product) => {
                 const inQuote = quoteSkus.has(product.sku);
                 return (
-                  <article key={product.id} className="product-card">
-                    <div className="product-stage">
-                      <a
-                        href={routeToHash({ page: 'product-detail', sku: product.sku })}
-                        className="product-media-btn"
-                        aria-label={`${product.name[lang]} — ${t.viewSpecs}`}
-                        onClick={(e) => go(e, { page: 'product-detail', sku: product.sku })}
-                      >
-                        <img
-                          src={product.image}
-                          alt={product.imageAlt[lang]}
-                          width={800}
-                          height={1000}
-                          decoding="async"
-                          className="product-thumb"
-                        />
-                      </a>
+                  <article key={product.id} className="gallery-item">
+                    <a
+                      href={routeToHash({ page: 'product-detail', sku: product.sku })}
+                      className="gallery-media"
+                      aria-label={`${product.name[lang]} — ${t.viewSpecs}`}
+                      onClick={(e) => go(e, { page: 'product-detail', sku: product.sku })}
+                    >
+                      <img
+                        src={product.image}
+                        alt={product.imageAlt[lang]}
+                        width={800}
+                        height={1000}
+                        decoding="async"
+                        className="gallery-img"
+                      />
+                    </a>
 
-                      <span className="sku-tag">{product.sku}</span>
-
-                      <div className="badge-stack">
-                        {product.bestseller && (
-                          <span className="pill-badge pill-copper">{t.badgeBestseller}</span>
-                        )}
-                        {product.dispatch48h && (
-                          <span className="pill-badge pill-frost">{t.badge48h}</span>
-                        )}
+                    <div className="gallery-caption">
+                      <div className="gallery-meta-row">
+                        <span className="mono-metric gallery-sku">{product.sku}</span>
+                        <span className="mono-metric gallery-dim">
+                          {product.specs.thicknessMm} mm · {product.dispatch48h ? t.badge48h : t.badgeOem}
+                        </span>
                       </div>
 
-                      <div className="stage-quick-bar">
+                      <h2 className="gallery-title">
                         <a
                           href={routeToHash({ page: 'product-detail', sku: product.sku })}
-                          className="stage-btn stage-btn-ghost"
-                          onClick={(e) => go(e, { page: 'product-detail', sku: product.sku })}
-                        >
-                          {t.viewSpecs}
-                        </a>
-                        <button
-                          type="button"
-                          className={`stage-btn ${inQuote ? 'stage-btn-added' : 'stage-btn-ink'}`}
-                          onClick={() => onToggleQuote(product)}
-                          aria-pressed={inQuote}
-                        >
-                          {inQuote ? <IconCheck size={14} /> : <IconPlus size={14} />}
-                          <span>{inQuote ? t.inQuote : t.addToQuote}</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="product-body">
-                      <div className="product-cat-line">
-                        <span>{CATEGORY_META[product.category][lang]}</span>
-                        <span className="mono-metric">{product.specs.thicknessMm} mm</span>
-                      </div>
-
-                      <h2 className="product-title">
-                        <a
-                          href={routeToHash({ page: 'product-detail', sku: product.sku })}
-                          className="product-title-btn"
                           onClick={(e) => go(e, { page: 'product-detail', sku: product.sku })}
                         >
                           {product.name[lang]}
                         </a>
                       </h2>
 
-                      <p className="product-meta-line tabular">
-                        <span>
+                      <div className="gallery-action-row">
+                        <span className="mono-metric gallery-moq">
                           {t.moqLabel} {product.moq}+
                         </span>
-                        <span className="meta-dot" aria-hidden="true" />
-                        <span>{product.dispatch48h ? t.badge48h : t.badgeOem}</span>
-                      </p>
+                        <button
+                          type="button"
+                          className={`gallery-quote-btn ${inQuote ? 'is-added' : ''}`}
+                          onClick={() => onToggleQuote(product)}
+                          aria-pressed={inQuote}
+                        >
+                          {inQuote
+                            ? lang === 'en'
+                              ? '✓ In Quote'
+                              : '✓ 已加入'
+                            : lang === 'en'
+                              ? '+ Quote'
+                              : '+ 询盘'}
+                        </button>
+                      </div>
                     </div>
                   </article>
                 );
