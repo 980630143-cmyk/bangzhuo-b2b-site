@@ -12,7 +12,7 @@ export const UI_COPY = {
       quoteBasket: 'Quote List',
     },
     hero: {
-      headline: 'Flexible in Motion. Locks on Impact.',
+      headline: 'Flexible in Motion.\nLocks on Impact.',
       subhead:
         'Factory-direct manufacturer of non-Newtonian viscoelastic soft armor inserts, motorcycle riding suits, and youth protective gear. Built for global gear brands, apparel OEMs, and distributors.',
       primaryCta: 'Explore 13 B2B SKUs',
@@ -232,7 +232,7 @@ export const UI_COPY = {
       quoteBasket: '询盘篮',
     },
     hero: {
-      headline: '常态柔软贴合，撞击瞬间锁死吸能。',
+      headline: '常态柔软贴合，\n撞击瞬间锁死吸能。',
       subhead:
         '汉中邦卓科技源头工厂直供——专注非牛顿流体慢回弹软护甲内胆、摩托车骑行护甲服及儿童轻量化运动软护具，面向全球装备品牌商、成衣厂与跨境渠道提供现货批发与 OEM/ODM 深度定制。',
       primaryCta: '浏览 13 款主力产品',
