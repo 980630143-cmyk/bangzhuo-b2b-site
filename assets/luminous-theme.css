@@ -423,32 +423,38 @@ html[lang="zh-TW"] h3 {
   pointer-events: none;
   transform: translate3d(0, -8px, 0) scale(0.96);
   transform-origin: top right;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--line);
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(22, 22, 24, 0.1);
   border-radius: 16px;
   padding: 6px;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 22px 54px -14px rgba(18, 19, 22, 0.26), 0 4px 16px rgba(18, 19, 22, 0.08);
+  isolation: isolate;
 }
 .lang-dropdown.open .lang-menu {
-  opacity: 1;
+  opacity: 1 !important;
   visibility: visible;
   pointer-events: auto;
   transform: translate3d(0, 0, 0) scale(1);
 }
-.lang-dropdown .lang-menu .lang-btn {
-  border-radius: 10px;
+.site-header .lang-dropdown .lang-menu .lang-btn,
+.site-header.scrolled .lang-dropdown .lang-menu .lang-btn {
+  border-radius: 10px !important;
   font-weight: 500;
-  color: var(--ink-2);
+  background: transparent !important;
+  color: #2c2c32 !important;
 }
-.lang-dropdown .lang-menu .lang-btn:hover {
-  background: var(--bg);
-  color: var(--ink);
+.site-header .lang-dropdown .lang-menu .lang-btn:hover,
+.site-header.scrolled .lang-dropdown .lang-menu .lang-btn:hover {
+  background: #f3f1ec !important;
+  color: #161618 !important;
 }
-.lang-dropdown .lang-menu .lang-btn.active {
-  background: var(--ink);
-  color: #ffffff;
+.site-header .lang-dropdown .lang-menu .lang-btn.active,
+.site-header.scrolled .lang-dropdown .lang-menu .lang-btn.active {
+  background: #161618 !important;
+  color: #ffffff !important;
+  font-weight: 600;
 }
 
 .nav-toggle,
@@ -1820,17 +1826,18 @@ th, td {
   }
   .main-nav,
   .site-header.scrolled .main-nav {
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    top: 56px;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 24px 48px -16px rgba(22, 22, 24, 0.16);
+    box-shadow: 0 24px 48px -16px rgba(22, 22, 24, 0.22);
   }
   .main-nav a,
   .site-header.scrolled .main-nav a {
     border-radius: 12px;
     border-bottom: 1px solid var(--line-soft);
-    color: var(--ink);
+    color: var(--ink) !important;
   }
   .hero-grid {
     min-height: max(560px, calc(100svh - 56px)) !important;
