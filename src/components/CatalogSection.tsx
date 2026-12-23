@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { CATEGORY_META, PRODUCTS, type Product, type ProductCategory } from '../data/products';
 import { UI_COPY, type Lang } from '../data/i18n';
+import { useReveal } from '../hooks/useScrollMotion';
 import { IconCheck, IconPlus, IconSearch } from './Icons';
 
 interface CatalogSectionProps {
@@ -27,8 +28,12 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
   const [activeCategory, setActiveCategory] = useState<'all' | ProductCategory>('all');
   const [supplyFilter, setSupplyFilter] = useState<'all' | '48h' | 'oem'>('all');
   const [query, setQuery] = useState('');
+  const { ref: revealRef, visible } = useReveal(0.06);
 
   const t = UI_COPY[lang].catalog;
+
+  const spotlightInserts = PRODUCTS.find((p) => p.sku === 'BZ-IP01')!;
+  const spotlightSuit = PRODUCTS.find((p) => p.sku === 'BZ-MS01')!;
 
   const filteredProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -59,13 +64,62 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
     setQuery('');
   };
 
+  const showSpotlight = activeCategory === 'all' && supplyFilter === 'all' && !query.trim();
+
   return (
     <section id="catalog" className="section section-light">
-      <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">{t.heading}</h2>
-          <p className="section-lead">{t.lead}</p>
+      <div
+        ref={revealRef}
+        className={`container reveal-group ${visible ? 'is-visible' : ''}`}
+      >
+        <div className="catalog-head-split">
+          <div className="section-header">
+            <h2 className="section-title">{t.heading}</h2>
+            <p className="section-lead">{t.lead}</p>
+          </div>
+          <p className="catalog-count-readout" aria-live="polite">
+            {t.showingPrefix} <strong>{filteredProducts.length}</strong> / {PRODUCTS.length}{' '}
+            {t.showingSuffix}
+          </p>
         </div>
+
+        {showSpotlight && (
+          <div className="editorial-spotlight" aria-label={lang === 'en' ? 'Flagship B2B Lines' : '主力旗舰产品线'}>
+            {[spotlightInserts, spotlightSuit].map((item, idx) => (
+              <button
+                key={item.sku}
+                type="button"
+                className={`spotlight-tile ${idx === 0 ? 'is-wide' : 'is-tall'}`}
+                onClick={() => onSelectProduct(item)}
+              >
+                <img
+                  src={item.image}
+                  alt={item.imageAlt[lang]}
+                  width={800}
+                  height={1000}
+                  decoding="async"
+                  className="spotlight-img"
+                />
+                <div className="spotlight-scrim" />
+                <div className="spotlight-caption">
+                  <span className="spotlight-meta">
+                    <span className="mono-metric">{item.sku}</span>
+                    <span className="meta-dot" aria-hidden="true" />
+                    <span>{CATEGORY_META[item.category][lang]}</span>
+                  </span>
+                  <h3 className="spotlight-title">{item.name[lang]}</h3>
+                  <span className="spotlight-link">
+                    {t.viewSpecs}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="13 6 19 12 13 18" />
+                    </svg>
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="catalog-controls">
           <div className="category-strip" role="tablist" aria-label="Product category filter">
@@ -117,29 +171,24 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               </button>
             </div>
 
-            <label className="search-field">
-              <span className="sr-only">{t.searchPlaceholder}</span>
-              <IconSearch size={17} className="search-icon" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t.searchPlaceholder}
-                className="search-input"
-              />
-            </label>
-          </div>
-
-          <div className="catalog-meta-bar">
-            <p className="catalog-count-readout" aria-live="polite">
-              {t.showingPrefix} <strong>{filteredProducts.length}</strong> / {PRODUCTS.length}{' '}
-              {t.showingSuffix}
-            </p>
-            {(activeCategory !== 'all' || supplyFilter !== 'all' || query) && (
-              <button type="button" className="text-reset-btn" onClick={resetFilters}>
-                {t.clearFilters}
-              </button>
-            )}
+            <div className="search-wrap">
+              <label className="search-field">
+                <span className="sr-only">{t.searchPlaceholder}</span>
+                <IconSearch size={16} className="search-icon" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t.searchPlaceholder}
+                  className="search-input"
+                />
+              </label>
+              {(activeCategory !== 'all' || supplyFilter !== 'all' || query) && (
+                <button type="button" className="text-reset-btn" onClick={resetFilters}>
+                  {t.clearFilters}
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -156,35 +205,58 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               const inQuote = quoteSkus.has(product.sku);
               return (
                 <article key={product.id} className="product-card">
-                  <button
-                    type="button"
-                    className="product-media-btn"
-                    onClick={() => onSelectProduct(product)}
-                    aria-label={`${product.name[lang]} — ${t.viewSpecs}`}
-                  >
-                    <img
-                      src={product.image}
-                      alt={product.imageAlt[lang]}
-                      width={800}
-                      height={1000}
-                      decoding="async"
-                      className="product-thumb"
-                    />
+                  <div className="product-stage">
+                    <button
+                      type="button"
+                      className="product-media-btn"
+                      onClick={() => onSelectProduct(product)}
+                      aria-label={`${product.name[lang]} — ${t.viewSpecs}`}
+                    >
+                      <img
+                        src={product.image}
+                        alt={product.imageAlt[lang]}
+                        width={800}
+                        height={1000}
+                        decoding="async"
+                        className="product-thumb"
+                      />
+                    </button>
+
                     <span className="sku-tag">{product.sku}</span>
-                    <span className="badge-stack">
+
+                    <div className="badge-stack">
                       {product.bestseller && (
-                        <span className="pill-badge pill-amber">{t.badgeBestseller}</span>
+                        <span className="pill-badge pill-copper">{t.badgeBestseller}</span>
                       )}
                       {product.dispatch48h && (
-                        <span className="pill-badge pill-dark">{t.badge48h}</span>
+                        <span className="pill-badge pill-frost">{t.badge48h}</span>
                       )}
-                    </span>
-                  </button>
+                    </div>
+
+                    <div className="stage-quick-bar">
+                      <button
+                        type="button"
+                        className="stage-btn stage-btn-ghost"
+                        onClick={() => onSelectProduct(product)}
+                      >
+                        {t.viewSpecs}
+                      </button>
+                      <button
+                        type="button"
+                        className={`stage-btn ${inQuote ? 'stage-btn-added' : 'stage-btn-ink'}`}
+                        onClick={() => onToggleQuote(product)}
+                        aria-pressed={inQuote}
+                      >
+                        {inQuote ? <IconCheck size={14} /> : <IconPlus size={14} />}
+                        <span>{inQuote ? t.inQuote : t.addToQuote}</span>
+                      </button>
+                    </div>
+                  </div>
 
                   <div className="product-body">
                     <div className="product-cat-line">
                       <span>{CATEGORY_META[product.category][lang]}</span>
-                      <span className="spec-chip">{product.specs.thicknessMm} mm</span>
+                      <span className="mono-metric">{product.specs.thicknessMm} mm</span>
                     </div>
 
                     <h3 className="product-title">
@@ -197,41 +269,13 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       </button>
                     </h3>
 
-                    <p className="product-desc">{product.shortDesc[lang]}</p>
-
-                    <dl className="product-mini-specs">
-                      <div>
-                        <dt>{t.moqLabel}</dt>
-                        <dd>{product.moq}+</dd>
-                      </div>
-                      <div>
-                        <dt>{t.thicknessLabel}</dt>
-                        <dd>{product.specs.thicknessMm} mm</dd>
-                      </div>
-                      <div>
-                        <dt>{lang === 'en' ? 'Supply' : '供货'}</dt>
-                        <dd>{product.dispatch48h ? t.badge48h : t.badgeOem}</dd>
-                      </div>
-                    </dl>
-
-                    <div className="product-actions">
-                      <button
-                        type="button"
-                        className="btn btn-secondary btn-sm"
-                        onClick={() => onSelectProduct(product)}
-                      >
-                        {t.viewSpecs}
-                      </button>
-                      <button
-                        type="button"
-                        className={`btn btn-sm ${inQuote ? 'btn-added' : 'btn-primary'}`}
-                        onClick={() => onToggleQuote(product)}
-                        aria-pressed={inQuote}
-                      >
-                        {inQuote ? <IconCheck size={15} /> : <IconPlus size={15} />}
-                        <span>{inQuote ? t.inQuote : t.addToQuote}</span>
-                      </button>
-                    </div>
+                    <p className="product-meta-line tabular">
+                      <span>
+                        {t.moqLabel} {product.moq}+
+                      </span>
+                      <span className="meta-dot" aria-hidden="true" />
+                      <span>{product.dispatch48h ? t.badge48h : t.badgeOem}</span>
+                    </p>
                   </div>
                 </article>
               );

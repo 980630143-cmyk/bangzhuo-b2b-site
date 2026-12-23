@@ -29,24 +29,33 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [open, onClose]);
-
-  if (!open) return null;
 
   const t = UI_COPY[lang].drawer;
   const rfqT = UI_COPY[lang].rfq;
 
   return (
     <div
-      className="drawer-backdrop"
+      className={`drawer-backdrop ${open ? 'is-open' : ''}`}
       role="presentation"
+      aria-hidden={!open}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <aside className="drawer-panel" role="dialog" aria-modal="true" aria-label={t.title}>
+      <aside
+        className={`drawer-panel ${open ? 'is-open' : ''}`}
+        role="dialog"
+        aria-modal={open}
+        aria-label={t.title}
+      >
         <div className="drawer-header">
           <h2>
             {t.title} <span className="tabular">({items.length})</span>
@@ -55,6 +64,7 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
             type="button"
             className="icon-close-btn"
             onClick={onClose}
+            tabIndex={open ? 0 : -1}
             aria-label="Close quote basket"
           >
             <IconClose size={20} />
@@ -85,6 +95,7 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                           type="number"
                           min={1}
                           step={10}
+                          tabIndex={open ? 0 : -1}
                           value={item.qty}
                           onChange={(e) =>
                             onUpdateQty(
@@ -97,6 +108,7 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                       <button
                         type="button"
                         className="remove-item-btn"
+                        tabIndex={open ? 0 : -1}
                         onClick={() => onRemoveItem(item.product.sku)}
                         aria-label={`${rfqT.removeItem} ${item.product.sku}`}
                       >
@@ -112,13 +124,19 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
 
         <div className="drawer-footer">
           {items.length > 0 && (
-            <button type="button" className="text-reset-btn" onClick={onClearAll}>
+            <button
+              type="button"
+              className="text-reset-btn"
+              tabIndex={open ? 0 : -1}
+              onClick={onClearAll}
+            >
               {t.clearAll}
             </button>
           )}
           <button
             type="button"
             className="btn btn-primary btn-full"
+            tabIndex={open ? 0 : -1}
             onClick={() => {
               onClose();
               onProceedToRfq();

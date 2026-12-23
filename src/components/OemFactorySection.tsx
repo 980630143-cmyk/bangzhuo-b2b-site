@@ -1,5 +1,6 @@
 import React from 'react';
 import { UI_COPY, type Lang } from '../data/i18n';
+import { useReveal } from '../hooks/useScrollMotion';
 
 interface OemFactorySectionProps {
   lang: Lang;
@@ -7,10 +8,14 @@ interface OemFactorySectionProps {
 
 export const OemFactorySection: React.FC<OemFactorySectionProps> = ({ lang }) => {
   const t = UI_COPY[lang].oem;
+  const { ref: revealRef, visible } = useReveal();
 
   return (
     <section id="oem" className="section section-alt">
-      <div className="container">
+      <div
+        ref={revealRef}
+        className={`container reveal-group ${visible ? 'is-visible' : ''}`}
+      >
         <div className="section-header">
           <h2 className="section-title">{t.heading}</h2>
           <p className="section-lead">{t.lead}</p>
@@ -18,7 +23,7 @@ export const OemFactorySection: React.FC<OemFactorySectionProps> = ({ lang }) =>
 
         <div className="oem-block">
           <h3 className="subsection-title">{t.stepsTitle}</h3>
-          <ol className="workflow-grid">
+          <ol className="workflow-track">
             {t.steps.map((step) => (
               <li key={step.num} className="workflow-step">
                 <div className="step-head">

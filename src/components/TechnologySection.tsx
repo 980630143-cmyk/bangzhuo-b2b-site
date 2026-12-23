@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { UI_COPY, type Lang } from '../data/i18n';
 import { IconCheck, IconShield } from './Icons';
+import { useReveal } from '../hooks/useScrollMotion';
 import techMacroImg from '../assets/images/tech-bzflex-macro.webp';
 
 interface TechnologySectionProps {
@@ -9,13 +10,24 @@ interface TechnologySectionProps {
 
 export const TechnologySection: React.FC<TechnologySectionProps> = ({ lang }) => {
   const [mode, setMode] = useState<'rest' | 'impact'>('rest');
+  const [spot, setSpot] = useState({ x: 50, y: 40 });
+  const { ref: revealRef, visible } = useReveal();
   const t = UI_COPY[lang].tech;
-
   const bullets = mode === 'rest' ? t.modeRestBullets : t.modeImpactBullets;
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setSpot({ x, y });
+  };
 
   return (
     <section id="technology" className="section section-dark">
-      <div className="container">
+      <div
+        ref={revealRef}
+        className={`container reveal-group ${visible ? 'is-visible' : ''}`}
+      >
         <div className="section-header section-header-dark">
           <h2 className="section-title">{t.heading}</h2>
           <p className="section-lead">{t.lead}</p>
@@ -46,24 +58,35 @@ export const TechnologySection: React.FC<TechnologySectionProps> = ({ lang }) =>
               </figcaption>
             </figure>
 
-            <div className="physics-diagram" aria-live="polite">
+            <div
+              className="physics-diagram"
+              aria-live="polite"
+              onPointerMove={handlePointerMove}
+              style={
+                {
+                  '--mx': `${spot.x}%`,
+                  '--my': `${spot.y}%`,
+                } as React.CSSProperties
+              }
+            >
               <div className="physics-diagram-head">
                 <span className="physics-state-label">
+                  <span className={`state-dot is-${mode}`} aria-hidden="true" />
                   {mode === 'rest' ? t.modeRestTitle : t.modeImpactTitle}
                 </span>
                 <span className="mono-metric">
                   {mode === 'rest'
                     ? lang === 'en'
-                      ? 'STRAIN RATE: LOW'
-                      : '应变率：低速舒展'
+                      ? 'STRAIN RATE · LOW'
+                      : '应变率 · 低速舒展'
                     : lang === 'en'
-                      ? 'STRAIN RATE: HIGH · LOCKED'
-                      : '应变率：高速瞬时锁死'}
+                      ? 'STRAIN RATE · IMPACT LOCK'
+                      : '应变率 · 高速瞬时锁死'}
                 </span>
               </div>
 
               <svg
-                viewBox="0 0 520 150"
+                viewBox="0 0 520 156"
                 className={`physics-svg is-${mode}`}
                 role="img"
                 aria-label={
@@ -72,65 +95,75 @@ export const TechnologySection: React.FC<TechnologySectionProps> = ({ lang }) =>
                     : 'Diagram showing kinetic impact energy locking polymer chains and dispersing force laterally across the pad'
                 }
               >
-                <rect x="0" y="0" width="520" height="150" fill="#181C21" rx="8" />
+                <defs>
+                  <radialGradient id="impactGlow" cx="50%" cy="40%" r="48%">
+                    <stop offset="0%" stopColor="#E56B2B" stopOpacity="0.34" />
+                    <stop offset="100%" stopColor="#E56B2B" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect x="0" y="0" width="520" height="156" fill="#0F1216" rx="12" />
                 {mode === 'rest' ? (
-                  <>
+                  <g className="polymer-wave-group">
                     <path
-                      d="M40 52 Q 130 30, 220 52 T 400 52 T 480 52"
-                      stroke="#6E7784"
+                      d="M36 52 Q 130 28, 224 52 T 412 52 T 484 52"
+                      stroke="#4B5563"
+                      strokeWidth="1.75"
+                      fill="none"
+                      strokeDasharray="5 6"
+                    />
+                    <path
+                      d="M36 86 Q 130 62, 224 86 T 412 86 T 484 86"
+                      stroke="#E56B2B"
                       strokeWidth="2.5"
                       fill="none"
-                      strokeDasharray="6 6"
                     />
                     <path
-                      d="M40 86 Q 130 64, 220 86 T 400 86 T 480 86"
-                      stroke="#D94E04"
-                      strokeWidth="3"
+                      d="M36 120 Q 130 98, 224 120 T 412 120 T 484 120"
+                      stroke="#4B5563"
+                      strokeWidth="1.75"
                       fill="none"
+                      strokeDasharray="5 6"
                     />
-                    <path
-                      d="M40 118 Q 130 98, 220 118 T 400 118 T 480 118"
-                      stroke="#6E7784"
-                      strokeWidth="2.5"
-                      fill="none"
-                      strokeDasharray="6 6"
-                    />
-                    {[85, 175, 260, 345, 435].map((cx) => (
+                    {[84, 172, 260, 348, 436].map((cx) => (
                       <g key={cx}>
-                        <circle cx={cx} cy={52} r="6" fill="#2A3038" stroke="#9AA3B0" strokeWidth="1.5" />
-                        <circle cx={cx} cy={86} r="7" fill="#D94E04" />
-                        <circle cx={cx} cy={118} r="6" fill="#2A3038" stroke="#9AA3B0" strokeWidth="1.5" />
+                        <circle cx={cx} cy={52} r="4.5" fill="#1C222B" stroke="#7D8696" strokeWidth="1.25" />
+                        <circle cx={cx} cy={86} r="6" fill="#E56B2B" />
+                        <circle cx={cx} cy={120} r="4.5" fill="#1C222B" stroke="#7D8696" strokeWidth="1.25" />
                       </g>
                     ))}
-                  </>
+                  </g>
                 ) : (
-                  <>
-                    <line x1="260" y1="8" x2="260" y2="44" stroke="#F97316" strokeWidth="3.5" />
-                    <polygon points="260,52 252,38 268,38" fill="#F97316" />
-                    <path d="M260 56 L 110 88" stroke="#F97316" strokeWidth="2.5" />
-                    <path d="M260 56 L 410 88" stroke="#F97316" strokeWidth="2.5" />
-                    <path d="M260 56 L 175 112" stroke="#D94E04" strokeWidth="2.5" />
-                    <path d="M260 56 L 345 112" stroke="#D94E04" strokeWidth="2.5" />
+                  <g className="polymer-lock-group">
+                    <rect x="0" y="0" width="520" height="156" fill="url(#impactGlow)" rx="12" />
+                    <circle cx="260" cy="64" r="26" fill="none" stroke="#E56B2B" strokeWidth="1.25" className="impact-ripple ripple-1" />
+                    <circle cx="260" cy="64" r="54" fill="none" stroke="#E56B2B" strokeWidth="1" className="impact-ripple ripple-2" />
+                    <line x1="260" y1="10" x2="260" y2="44" stroke="#F49A64" strokeWidth="2.75" strokeLinecap="round" />
+                    <polygon points="260,52 253,40 267,40" fill="#F49A64" />
+                    <path d="M260 58 L 106 94" stroke="#E56B2B" strokeWidth="2" strokeOpacity="0.85" />
+                    <path d="M260 58 L 414 94" stroke="#E56B2B" strokeWidth="2" strokeOpacity="0.85" />
+                    <path d="M260 58 L 178 118" stroke="#F49A64" strokeWidth="1.75" strokeOpacity="0.65" />
+                    <path d="M260 58 L 342 118" stroke="#F49A64" strokeWidth="1.75" strokeOpacity="0.65" />
                     {[90, 146, 203, 260, 317, 374, 430].map((x) => (
                       <g key={x}>
                         <polygon
-                          points={`${x},64 ${x + 16},74 ${x + 16},94 ${x},104 ${x - 16},94 ${x - 16},74`}
-                          fill={Math.abs(x - 260) <= 60 ? 'rgba(217,78,4,0.35)' : 'rgba(217,78,4,0.14)'}
-                          stroke="#D94E04"
-                          strokeWidth="1.75"
+                          points={`${x},68 ${x + 15},77 ${x + 15},96 ${x},105 ${x - 15},96 ${x - 15},77`}
+                          fill={Math.abs(x - 260) <= 60 ? 'rgba(229,107,43,0.28)' : 'rgba(229,107,43,0.1)'}
+                          stroke="#E56B2B"
+                          strokeWidth="1.35"
                         />
-                        <circle cx={x} cy={84} r="3.5" fill="#F3F4F6" />
+                        <circle cx={x} cy={86.5} r="2.75" fill="#F5F6F8" />
                       </g>
                     ))}
-                    <line x1="65" y1="126" x2="455" y2="126" stroke="#9AA3B0" strokeWidth="1.5" strokeDasharray="4 4" />
-                  </>
+                    <line x1="68" y1="130" x2="452" y2="130" stroke="#6B7484" strokeWidth="1.25" strokeDasharray="3 5" />
+                  </g>
                 )}
               </svg>
             </div>
           </div>
 
           <div className="tech-interactive-col">
-            <div className="mode-toggle-bar" role="tablist" aria-label="Material behavior state">
+            <div className={`mode-toggle-bar is-${mode}`} role="tablist" aria-label="Material behavior state">
+              <span className="mode-thumb" aria-hidden="true" />
               <button
                 type="button"
                 role="tab"
@@ -153,7 +186,7 @@ export const TechnologySection: React.FC<TechnologySectionProps> = ({ lang }) =>
               </button>
             </div>
 
-            <ul className="tech-bullet-list">
+            <ul key={mode} className="tech-bullet-list is-swapping">
               {bullets.map((line) => (
                 <li key={line}>
                   <IconCheck size={16} className="bullet-icon" />
