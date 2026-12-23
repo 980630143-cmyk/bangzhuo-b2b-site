@@ -385,6 +385,15 @@ html[lang="zh-TW"] h3 {
 }
 
 /* Silky Animated Language Dropdown */
+.lang-toggle,
+.site-header.scrolled .lang-toggle,
+.lang-dropdown,
+.site-header.scrolled .lang-dropdown {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
 .lang-dropdown .lang-current,
 .site-header.scrolled .lang-dropdown .lang-current {
   border-radius: 999px !important;
@@ -981,10 +990,11 @@ html[lang="zh-TW"] h3 {
 }
 
 /* ==========================================================================
-   Catalog Product Grid — Laser-Aligned Cards & Butter-Smooth Hover Swap
+   Catalog Product Grid — 4-Col Gallery Scale, Seamless Pure-White Studio
+   Frames, Razor-Aligned Single-Row Footers & Pointer-Only Hover Swap
    ========================================================================== */
 .cat-group + .cat-group {
-  margin-top: 64px;
+  margin-top: 60px;
 }
 .cat-group-head {
   border-bottom: 1px solid var(--line);
@@ -992,7 +1002,7 @@ html[lang="zh-TW"] h3 {
   margin: 0 0 24px;
 }
 .cat-group-head h3 {
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 600;
   letter-spacing: -0.025em;
 }
@@ -1006,8 +1016,16 @@ html[lang="zh-TW"] h3 {
   font-size: 12px;
 }
 
-.grid-products {
-  gap: 24px;
+#view-catalog .grid-products {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1179px) and (min-width: 821px) {
+  #view-catalog .grid-products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
 }
 
 .card,
@@ -1017,65 +1035,120 @@ html[lang="zh-TW"] h3 {
   border-radius: 22px !important;
   overflow: hidden;
   box-shadow: var(--shadow-xs);
-  transition: transform 420ms var(--ease-silky), box-shadow 420ms var(--ease-silky), border-color 280ms var(--ease-silky);
+  transition: transform 380ms var(--ease-silky), box-shadow 380ms var(--ease-silky), border-color 260ms var(--ease-silky);
 }
-.card:hover,
-.feat-card:hover {
-  transform: translate3d(0, -6px, 0);
-  box-shadow: var(--shadow-md);
-  border-color: rgba(154, 107, 66, 0.24);
+@media (hover: hover) and (pointer: fine) {
+  .card:hover,
+  .feat-card:hover {
+    transform: translate3d(0, -5px, 0);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(154, 107, 66, 0.24);
+  }
 }
 
+/* Brisk, uniform catalog card entrance (prevents mid-scroll fade drift) */
+#view-catalog .grid-products > .card[data-reveal].in-view {
+  animation: catalogCardIn 340ms var(--ease-silky) var(--rd, 0ms) backwards;
+}
+#view-catalog .grid-products > .card[data-reveal]:nth-child(4n+1) { --rd: 0ms; }
+#view-catalog .grid-products > .card[data-reveal]:nth-child(4n+2) { --rd: 35ms; }
+#view-catalog .grid-products > .card[data-reveal]:nth-child(4n+3) { --rd: 70ms; }
+#view-catalog .grid-products > .card[data-reveal]:nth-child(4n+4) { --rd: 105ms; }
+@keyframes catalogCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Seamless pure-white studio framing: zero double-box seams around white cutouts */
 .card-img,
 .feat-img {
-  background: #fbfaf7;
-  border-radius: 18px 18px 0 0;
+  background: #ffffff !important;
+  border-radius: 0;
   overflow: hidden;
 }
 .card-img::after,
 .feat-img::after {
-  box-shadow: inset 0 -1px 0 var(--line-soft);
+  box-shadow: inset 0 -1px 0 var(--line-soft) !important;
 }
 .card-img img,
 .feat-img img {
-  transition: opacity 440ms var(--ease-silky), transform 740ms var(--ease-silky);
+  transition: opacity 380ms var(--ease-silky), transform 680ms var(--ease-silky);
 }
-.card:hover .card-img img:not(.img2),
-.feat-card:hover .feat-img img:not(.img2) {
-  transform: scale(1.045);
+#view-catalog .card-img img:not(.img2) {
+  object-fit: contain !important;
+  padding: 14px;
+  background: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .card-img img:not(.img2),
+  .feat-card:hover .feat-img img:not(.img2) {
+    transform: scale(1.04);
+  }
+}
+@media (hover: none), (max-width: 820px) {
+  #view-catalog .card-img img.img2 {
+    display: none !important;
+  }
 }
 
-.card-body {
-  padding: 20px 22px 22px;
-  gap: 6px;
+/* Laser-aligned side-by-side card body: title + spec + unified single-row action bar */
+#view-catalog .card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 5px;
+  padding: 16px 18px 18px;
 }
+#view-catalog .card-body h3,
 .card-body h3 {
-  font-size: 16.5px;
+  grid-column: 1 / -1;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.018em;
   line-height: 1.38;
   color: var(--ink);
+  margin: 0;
 }
 #view-catalog .card-spec,
 .card-spec {
+  grid-column: 1 / -1;
+  align-self: start;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Noto Sans SC", sans-serif;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--ink-3);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.48;
+  margin: 0;
 }
 
-.card-foot {
-  margin-top: auto;
-  padding-top: 12px;
+#view-catalog .card-foot {
+  grid-column: 1;
+  grid-row: 3;
+  margin: 12px 0 0;
+  padding: 0;
+  justify-content: flex-start;
+  align-self: center;
 }
 
 .link-arrow {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--accent);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 0;
   transition: transform 240ms var(--ease-silky), color 220ms var(--ease-silky);
 }
 .link-arrow:hover {
@@ -1084,15 +1157,19 @@ html[lang="zh-TW"] h3 {
   transform: translate3d(3px, 0, 0);
 }
 
+#view-catalog .add-btn,
 .add-btn {
-  margin-top: 10px;
+  grid-column: 2;
+  grid-row: 3;
+  margin: 12px 0 0;
   border-radius: 999px !important;
   text-transform: none;
   letter-spacing: 0;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 10px 18px;
-  min-height: 44px;
+  padding: 8px 14px;
+  min-height: 36px;
+  white-space: nowrap;
   background: var(--bg);
   border: 1px solid var(--line-soft);
   color: var(--ink);
@@ -1749,6 +1826,20 @@ th, td {
     border-radius: 16px !important;
     padding: 5px 5px 5px 14px;
   }
+  .search-strip .search-box input {
+    font-size: 13.5px;
+    min-width: 0;
+  }
+  .search-strip .search-box .btn-teal {
+    min-height: 38px;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  .form-tabs button {
+    font-size: 13px;
+    padding: 9px 10px;
+    white-space: nowrap;
+  }
   .kx-cats {
     padding-top: 48px;
   }
@@ -1818,6 +1909,133 @@ th, td {
   .fac-hero-media,
   .fg-item {
     border-radius: 18px !important;
+  }
+
+  /* Mobile Catalog: Apple Segmented Toggle + Refined 1-Col & 2-Col Side-by-Side */
+  .grid-toggle {
+    width: fit-content;
+    margin: 0 0 18px auto !important;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(22, 22, 24, 0.065);
+    border: 1px solid var(--line-soft);
+    gap: 2px;
+    box-shadow: inset 0 1px 2px rgba(22, 22, 24, 0.04);
+  }
+  .grid-toggle button {
+    width: 40px;
+    height: 32px;
+    border: none !important;
+    border-radius: 999px !important;
+    background: transparent;
+    color: var(--ink-3);
+    transition: background-color 240ms var(--ease-silky), color 220ms var(--ease-silky), box-shadow 240ms var(--ease-silky);
+  }
+  .grid-toggle button.active {
+    background: #ffffff !important;
+    color: var(--ink) !important;
+    box-shadow: 0 2px 8px rgba(22, 22, 24, 0.11);
+  }
+
+  #view-catalog .grid-products,
+  #view-catalog #catalog.cols-1 .grid-products {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  #view-catalog .card-body,
+  #view-catalog #catalog.cols-1 .card-body {
+    padding: 16px 18px 18px !important;
+  }
+  #view-catalog .cat-group + .cat-group {
+    margin-top: 44px;
+  }
+
+  /* 2-Column Side-by-Side Mobile Cards: Elevated Pearl, Balanced Gaps & Frosted + Pill */
+  #view-catalog #catalog.cols-2 .grid-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 12px !important;
+    row-gap: 14px !important;
+  }
+  #view-catalog #catalog.cols-2 .card {
+    background: #ffffff !important;
+    border: 1px solid var(--line-soft) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--shadow-xs) !important;
+    overflow: hidden;
+  }
+  #view-catalog #catalog.cols-2 .card-img {
+    padding: 0 !important;
+    background: #ffffff !important;
+    border-radius: 0 !important;
+  }
+  #view-catalog #catalog.cols-2 .card-img::after {
+    box-shadow: inset 0 -1px 0 var(--line-soft) !important;
+  }
+  #view-catalog #catalog.cols-2 .card-img img:not(.img2) {
+    object-fit: contain !important;
+    padding: 10px;
+    background: #ffffff;
+  }
+  #view-catalog #catalog.cols-2 .card-img .add-plus {
+    display: flex !important;
+    right: 8px;
+    bottom: 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(22, 22, 24, 0.1);
+    box-shadow: 0 4px 12px -2px rgba(22, 22, 24, 0.14);
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1;
+    transition: transform 200ms var(--ease-silky), background-color 220ms var(--ease-silky), color 220ms var(--ease-silky), border-color 220ms var(--ease-silky), box-shadow 220ms var(--ease-silky);
+  }
+  #view-catalog #catalog.cols-2 .card-img .add-plus:active {
+    transform: scale(0.9);
+  }
+  #view-catalog #catalog.cols-2 .card-img .add-plus.added {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 14px -2px rgba(154, 107, 66, 0.38);
+  }
+  #view-catalog #catalog.cols-2 .card-body {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: left !important;
+    padding: 11px 12px 13px !important;
+    gap: 4px;
+  }
+  #view-catalog #catalog.cols-2 .card-body h3 {
+    font-size: 13.5px !important;
+    font-weight: 600;
+    line-height: 1.36;
+    letter-spacing: -0.014em;
+    color: var(--ink);
+    margin: 0;
+  }
+  #view-catalog #catalog.cols-2 .card .card-spec {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 11px !important;
+    line-height: 1.4;
+    color: var(--ink-3);
+    margin: 2px 0 0;
+  }
+  #view-catalog #catalog.cols-2 .card-foot {
+    display: none !important;
+  }
+  #view-catalog #catalog.cols-2 .cat-group + .cat-group {
+    margin-top: 38px;
   }
 
   /* Native iOS bottom sheet slide-up on mobile */

@@ -1892,7 +1892,7 @@ transform:scale(.96)!important;filter:brightness(.92);transition-duration:var(--
 .rel-item img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px}
 .rel-item span{display:block;font-size:12.5px;line-height:1.35;margin-top:6px}
 .cat-strip{border-top:1px solid var(--line-soft);background:var(--bg)}.cat-strip-in{display:flex;gap:2px;align-items:center;overflow-x:auto;padding:7px 24px;scrollbar-width:none}.cat-strip-in::-webkit-scrollbar{display:none}.cat-strip a{color:var(--ink-2);text-decoration:none;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap}.cat-strip a:hover{background:var(--surface);color:var(--ink)}.site-header.scrolled .cat-strip{background:#000;border-top-color:#2b2b2b}.site-header.scrolled .cat-strip a{color:#c6c6c6}.site-header.scrolled .cat-strip a:hover{background:transparent;color:#fff}</style>
-<link rel="stylesheet" href="assets/luminous-theme.css?v=4">
+<link rel="stylesheet" href="assets/luminous-theme.css?v=5">
 </head>
 <body>
 
@@ -3439,7 +3439,7 @@ renderBasket();
 </script>
 <script>
 /* catalog grid toggle 2026-11-19 (mobile only) */
-(function(){var sec=document.getElementById("catalog");if(!sec)return;var btns=document.querySelectorAll(".grid-toggle button");if(!btns.length)return;var KEY="bonzon-grid-cols";function markActive(n){btns.forEach(function(b){b.classList.toggle("active",b.getAttribute("data-cols")===String(n));});}function setCols(n,save){sec.classList.remove("cols-1","cols-2");sec.classList.add("cols-"+n);markActive(n);if(save){try{localStorage.setItem(KEY,String(n));}catch(e){}}}var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}if(saved==="1"||saved==="2"){setCols(saved,false);}else{markActive(window.innerWidth<=560?1:2);}btns.forEach(function(b){b.addEventListener("click",function(){setCols(b.getAttribute("data-cols"),true);});});})();
+(function(){var sec=document.getElementById("catalog");if(!sec)return;var btns=document.querySelectorAll(".grid-toggle button");if(!btns.length)return;var KEY="bonzon-grid-cols";function markActive(n){btns.forEach(function(b){b.classList.toggle("active",b.getAttribute("data-cols")===String(n));});}function setCols(n,save){sec.classList.remove("cols-1","cols-2");sec.classList.add("cols-"+n);markActive(n);if(save){try{localStorage.setItem(KEY,String(n));}catch(e){}}}var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}if(saved==="1"||saved==="2"){setCols(saved,false);}else{setCols(window.innerWidth<=560?1:2,false);}btns.forEach(function(b){b.addEventListener("click",function(){setCols(b.getAttribute("data-cols"),true);});});})();
 </script>
 <script>
 /* quick-add + on card image: do not open the product sheet when tapping + */
