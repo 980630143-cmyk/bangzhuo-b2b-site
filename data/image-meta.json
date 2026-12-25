@@ -1,0 +1,647 @@
+{
+  "assets/brand/hero-armor.jpg": {
+    "src": "assets/brand/hero-armor.jpg",
+    "webp": "assets/webp/hero-armor.webp",
+    "w": 1344,
+    "h": 756,
+    "kb": 115.8,
+    "webp768": "assets/webp/hero-armor-768.webp",
+    "kb768": 24.2
+  },
+  "assets/brand/material-flex.jpg": {
+    "src": "assets/brand/material-flex.jpg",
+    "webp": "assets/webp/material-flex.webp",
+    "w": 1152,
+    "h": 864,
+    "kb": 55.0,
+    "webp768": "assets/webp/material-flex-768.webp",
+    "kb768": 22.0
+  },
+  "assets/brand/moto-editorial.jpg": {
+    "src": "assets/brand/moto-editorial.jpg",
+    "webp": "assets/webp/moto-editorial.webp",
+    "w": 1344,
+    "h": 756,
+    "kb": 129.7,
+    "webp768": "assets/webp/moto-editorial-768.webp",
+    "kb768": 33.9
+  },
+  "assets/brand/studio-suit.jpg": {
+    "src": "assets/brand/studio-suit.jpg",
+    "webp": "assets/webp/studio-suit.webp",
+    "w": 895,
+    "h": 1120,
+    "kb": 36.4,
+    "webp768": "assets/webp/studio-suit-768.webp",
+    "kb768": 17.4
+  },
+  "assets/brand/macro-core.jpg": {
+    "src": "assets/brand/macro-core.jpg",
+    "webp": "assets/webp/macro-core.webp",
+    "w": 1152,
+    "h": 864,
+    "kb": 74.0,
+    "webp768": "assets/webp/macro-core-768.webp",
+    "kb768": 32.0
+  },
+  "assets/armor-jackets-and-riding-suits.jpg": {
+    "src": "assets/armor-jackets-and-riding-suits.jpg",
+    "webp": "assets/webp/fac-armor-jackets-and-riding-suits.webp",
+    "w": 600,
+    "h": 338,
+    "kb": 25.3
+  },
+  "assets/img-14.jpg": {
+    "src": "assets/img-14.jpg",
+    "webp": "assets/webp/fac-img-14.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 91.1
+  },
+  "assets/img-13.jpg": {
+    "src": "assets/img-13.jpg",
+    "webp": "assets/webp/fac-img-13.webp",
+    "w": 600,
+    "h": 327,
+    "kb": 48.0
+  },
+  "assets/img-16.jpg": {
+    "src": "assets/img-16.jpg",
+    "webp": "assets/webp/fac-img-16.webp",
+    "w": 600,
+    "h": 400,
+    "kb": 53.9
+  },
+  "assets/img-15.jpg": {
+    "src": "assets/img-15.jpg",
+    "webp": "assets/webp/fac-img-15.webp",
+    "w": 600,
+    "h": 338,
+    "kb": 42.3
+  },
+  "assets/img-7.jpg": {
+    "src": "assets/img-7.jpg",
+    "webp": "assets/webp/fac-img-7.webp",
+    "w": 600,
+    "h": 257,
+    "kb": 21.3
+  },
+  "assets/img-11.jpg": {
+    "src": "assets/img-11.jpg",
+    "webp": "assets/webp/fac-img-11.webp",
+    "w": 500,
+    "h": 600,
+    "kb": 33.2
+  },
+  "assets/machinists-sewing-at-their-machines-under.jpg": {
+    "src": "assets/machinists-sewing-at-their-machines-under.jpg",
+    "webp": "assets/webp/fac-machinists-sewing-at-their-machines-under.webp",
+    "w": 600,
+    "h": 251,
+    "kb": 13.2
+  },
+  "assets/fill-card/up-new-armor-plate-main.jpg": {
+    "src": "assets/fill-card/up-new-armor-plate-main.jpg",
+    "webp": "assets/webp/p-fill-card__up-new-armor-plate-main.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 20.6,
+    "whiteBg": true
+  },
+  "assets/fill-detail/cat-bz.jpg": {
+    "src": "assets/fill-detail/cat-bz.jpg",
+    "webp": "assets/webp/p-fill-detail__cat-bz.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 31.7,
+    "whiteBg": true
+  },
+  "assets/fill-detail/cat-bz121.jpg": {
+    "src": "assets/fill-detail/cat-bz121.jpg",
+    "webp": "assets/webp/p-fill-detail__cat-bz121.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 20.7,
+    "whiteBg": true
+  },
+  "assets/fill-detail/cat-bz122.jpg": {
+    "src": "assets/fill-detail/cat-bz122.jpg",
+    "webp": "assets/webp/p-fill-detail__cat-bz122.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 33.4,
+    "whiteBg": true
+  },
+  "assets/fill-detail/knee-elbow-protector-insert-ce2.jpg": {
+    "src": "assets/fill-detail/knee-elbow-protector-insert-ce2.jpg",
+    "webp": "assets/webp/p-fill-detail__knee-elbow-protector-insert-ce2.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 22.3,
+    "whiteBg": true
+  },
+  "assets/fill-detail/knee-elbow-protector-insert-new-gal2.jpg": {
+    "src": "assets/fill-detail/knee-elbow-protector-insert-new-gal2.jpg",
+    "webp": "assets/webp/p-fill-detail__knee-elbow-protector-insert-new-gal2.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 16.2,
+    "whiteBg": true
+  },
+  "assets/fill-detail/knee-elbow-protector-insert-new.jpg": {
+    "src": "assets/fill-detail/knee-elbow-protector-insert-new.jpg",
+    "webp": "assets/webp/p-fill-detail__knee-elbow-protector-insert-new.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 15.0,
+    "whiteBg": true
+  },
+  "assets/fill-detail/knee-elbow-protector-insert-textured-gal2.jpg": {
+    "src": "assets/fill-detail/knee-elbow-protector-insert-textured-gal2.jpg",
+    "webp": "assets/webp/p-fill-detail__knee-elbow-protector-insert-textured-gal2.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 26.0,
+    "whiteBg": true
+  },
+  "assets/fill-detail/knee-elbow-protector-insert-textured.jpg": {
+    "src": "assets/fill-detail/knee-elbow-protector-insert-textured.jpg",
+    "webp": "assets/webp/p-fill-detail__knee-elbow-protector-insert-textured.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 8.9,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bg109-gal1.jpg": {
+    "src": "assets/fill-detail/up-bg109-gal1.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bg109-gal1.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 18.4,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bg109-gal2.jpg": {
+    "src": "assets/fill-detail/up-bg109-gal2.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bg109-gal2.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 19.0,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bg109-gal3.jpg": {
+    "src": "assets/fill-detail/up-bg109-gal3.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bg109-gal3.webp",
+    "w": 451,
+    "h": 600,
+    "kb": 41.0,
+    "whiteBg": false
+  },
+  "assets/fill-detail/up-bz005-gal1.jpg": {
+    "src": "assets/fill-detail/up-bz005-gal1.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz005-gal1.webp",
+    "w": 450,
+    "h": 600,
+    "kb": 15.7,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz005-gal2.jpg": {
+    "src": "assets/fill-detail/up-bz005-gal2.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz005-gal2.webp",
+    "w": 450,
+    "h": 600,
+    "kb": 13.4,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz005-gal3.jpg": {
+    "src": "assets/fill-detail/up-bz005-gal3.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz005-gal3.webp",
+    "w": 450,
+    "h": 600,
+    "kb": 16.8,
+    "whiteBg": false
+  },
+  "assets/fill-detail/up-bz101-gal2.jpg": {
+    "src": "assets/fill-detail/up-bz101-gal2.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz101-gal2.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 22.9,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz101-gal3.jpg": {
+    "src": "assets/fill-detail/up-bz101-gal3.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz101-gal3.webp",
+    "w": 450,
+    "h": 600,
+    "kb": 6.2,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz102-gal1.jpg": {
+    "src": "assets/fill-detail/up-bz102-gal1.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz102-gal1.webp",
+    "w": 450,
+    "h": 600,
+    "kb": 28.6,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz102-gal2.jpg": {
+    "src": "assets/fill-detail/up-bz102-gal2.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz102-gal2.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 25.2,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz102-gal3.jpg": {
+    "src": "assets/fill-detail/up-bz102-gal3.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz102-gal3.webp",
+    "w": 512,
+    "h": 600,
+    "kb": 16.9,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz102-gal4.jpg": {
+    "src": "assets/fill-detail/up-bz102-gal4.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz102-gal4.webp",
+    "w": 450,
+    "h": 600,
+    "kb": 20.0,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz118-gal0.jpg": {
+    "src": "assets/fill-detail/up-bz118-gal0.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz118-gal0.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 36.8,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz118-gal4.jpg": {
+    "src": "assets/fill-detail/up-bz118-gal4.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz118-gal4.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 7.7,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz118-gal5.jpg": {
+    "src": "assets/fill-detail/up-bz118-gal5.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz118-gal5.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 8.5,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz118-main.jpg": {
+    "src": "assets/fill-detail/up-bz118-main.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz118-main.webp",
+    "w": 548,
+    "h": 600,
+    "kb": 34.6,
+    "whiteBg": false
+  },
+  "assets/fill-detail/up-bz118-pad.jpg": {
+    "src": "assets/fill-detail/up-bz118-pad.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz118-pad.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 55.8,
+    "whiteBg": false
+  },
+  "assets/fill-detail/up-bz119-gal0.jpg": {
+    "src": "assets/fill-detail/up-bz119-gal0.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz119-gal0.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 21.5,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz119-gal1.jpg": {
+    "src": "assets/fill-detail/up-bz119-gal1.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz119-gal1.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 23.2,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz119-gal2.jpg": {
+    "src": "assets/fill-detail/up-bz119-gal2.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz119-gal2.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 11.3,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz119-gal3.jpg": {
+    "src": "assets/fill-detail/up-bz119-gal3.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz119-gal3.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 11.4,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-bz119-main.jpg": {
+    "src": "assets/fill-detail/up-bz119-main.jpg",
+    "webp": "assets/webp/p-fill-detail__up-bz119-main.webp",
+    "w": 548,
+    "h": 600,
+    "kb": 37.2,
+    "whiteBg": false
+  },
+  "assets/fill-detail/up-new-armor-plate-gal2.jpg": {
+    "src": "assets/fill-detail/up-new-armor-plate-gal2.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-armor-plate-gal2.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 25.7,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-armor-plate-gal3.jpg": {
+    "src": "assets/fill-detail/up-new-armor-plate-gal3.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-armor-plate-gal3.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 27.2,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-armor-plate-gal4.jpg": {
+    "src": "assets/fill-detail/up-new-armor-plate-gal4.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-armor-plate-gal4.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 17.7,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-armor-plate-gal5.jpg": {
+    "src": "assets/fill-detail/up-new-armor-plate-gal5.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-armor-plate-gal5.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 23.4,
+    "whiteBg": false
+  },
+  "assets/fill-detail/up-new-armor-plate-gal6.jpg": {
+    "src": "assets/fill-detail/up-new-armor-plate-gal6.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-armor-plate-gal6.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 18.9,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-armor-plate-main.jpg": {
+    "src": "assets/fill-detail/up-new-armor-plate-main.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-armor-plate-main.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 20.6,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-knee-guard-sleeve-gal1.jpg": {
+    "src": "assets/fill-detail/up-new-knee-guard-sleeve-gal1.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-knee-guard-sleeve-gal1.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 17.4,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-knee-guard-sleeve-gal2.jpg": {
+    "src": "assets/fill-detail/up-new-knee-guard-sleeve-gal2.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-knee-guard-sleeve-gal2.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 18.2,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-knee-guard-sleeve-gal3.jpg": {
+    "src": "assets/fill-detail/up-new-knee-guard-sleeve-gal3.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-knee-guard-sleeve-gal3.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 32.7,
+    "whiteBg": false
+  },
+  "assets/fill-detail/up-new-knee-guard-sleeve-gal4.jpg": {
+    "src": "assets/fill-detail/up-new-knee-guard-sleeve-gal4.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-knee-guard-sleeve-gal4.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 18.2,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-knee-guard-sleeve-gal5.jpg": {
+    "src": "assets/fill-detail/up-new-knee-guard-sleeve-gal5.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-knee-guard-sleeve-gal5.webp",
+    "w": 400,
+    "h": 600,
+    "kb": 13.9,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-knee-guard-sleeve-gal6.jpg": {
+    "src": "assets/fill-detail/up-new-knee-guard-sleeve-gal6.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-knee-guard-sleeve-gal6.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 12.8,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhbngjo-0-dim-sq.jpg": {
+    "src": "assets/fill-detail/up-new-mwhbngjo-0-dim-sq.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhbngjo-0-dim-sq.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 31.4,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhbngjo-0-dim.jpg": {
+    "src": "assets/fill-detail/up-new-mwhbngjo-0-dim.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhbngjo-0-dim.webp",
+    "w": 600,
+    "h": 450,
+    "kb": 31.3,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhbngjo-0.jpg": {
+    "src": "assets/fill-detail/up-new-mwhbngjo-0.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhbngjo-0.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 45.1,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhbnpi8-1-dim.jpg": {
+    "src": "assets/fill-detail/up-new-mwhbnpi8-1-dim.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhbnpi8-1-dim.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 18.3,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhbnpi8-1.jpg": {
+    "src": "assets/fill-detail/up-new-mwhbnpi8-1.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhbnpi8-1.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 22.8,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhbnxxd-2-dim.jpg": {
+    "src": "assets/fill-detail/up-new-mwhbnxxd-2-dim.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhbnxxd-2-dim.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 16.3,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhbnxxd-2.jpg": {
+    "src": "assets/fill-detail/up-new-mwhbnxxd-2.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhbnxxd-2.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 19.7,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhbo7mp-3-dim.jpg": {
+    "src": "assets/fill-detail/up-new-mwhbo7mp-3-dim.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhbo7mp-3-dim.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 17.5,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhbo7mp-3.jpg": {
+    "src": "assets/fill-detail/up-new-mwhbo7mp-3.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhbo7mp-3.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 28.2,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhbohe0-4-dim.jpg": {
+    "src": "assets/fill-detail/up-new-mwhbohe0-4-dim.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhbohe0-4-dim.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 18.6,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhbohe0-4.jpg": {
+    "src": "assets/fill-detail/up-new-mwhbohe0-4.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhbohe0-4.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 30.4,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhboq1x-5-gal2-sq.jpg": {
+    "src": "assets/fill-detail/up-new-mwhboq1x-5-gal2-sq.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhboq1x-5-gal2-sq.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 9.3,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhboq1x-5-gal2.jpg": {
+    "src": "assets/fill-detail/up-new-mwhboq1x-5-gal2.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhboq1x-5-gal2.webp",
+    "w": 450,
+    "h": 600,
+    "kb": 11.7,
+    "whiteBg": true
+  },
+  "assets/fill-detail/up-new-mwhboq1x-5.jpg": {
+    "src": "assets/fill-detail/up-new-mwhboq1x-5.jpg",
+    "webp": "assets/webp/p-fill-detail__up-new-mwhboq1x-5.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 16.9,
+    "whiteBg": true
+  },
+  "assets/knee-elbow-protector-insert-new.jpg": {
+    "src": "assets/knee-elbow-protector-insert-new.jpg",
+    "webp": "assets/webp/p-knee-elbow-protector-insert-new.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 15.0,
+    "whiteBg": true
+  },
+  "assets/knee-elbow-protector-insert-textured-gal2.jpg": {
+    "src": "assets/knee-elbow-protector-insert-textured-gal2.jpg",
+    "webp": "assets/webp/p-knee-elbow-protector-insert-textured-gal2.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 26.0,
+    "whiteBg": true
+  },
+  "assets/product-bz.jpg": {
+    "src": "assets/product-bz.jpg",
+    "webp": "assets/webp/p-product-bz.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 31.7,
+    "whiteBg": true
+  },
+  "assets/product-bz121.jpg": {
+    "src": "assets/product-bz121.jpg",
+    "webp": "assets/webp/p-product-bz121.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 20.7,
+    "whiteBg": true
+  },
+  "assets/product-new-ce2-knee-elbow.jpg": {
+    "src": "assets/product-new-ce2-knee-elbow.jpg",
+    "webp": "assets/webp/p-product-new-ce2-knee-elbow.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 22.3,
+    "whiteBg": true
+  },
+  "assets/product-new-mwhbngjo-0.jpg": {
+    "src": "assets/product-new-mwhbngjo-0.jpg",
+    "webp": "assets/webp/p-product-new-mwhbngjo-0.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 45.1,
+    "whiteBg": true
+  },
+  "assets/product-new-mwhbnpi8-1.jpg": {
+    "src": "assets/product-new-mwhbnpi8-1.jpg",
+    "webp": "assets/webp/p-product-new-mwhbnpi8-1.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 22.8,
+    "whiteBg": true
+  },
+  "assets/product-new-mwhbnxxd-2.jpg": {
+    "src": "assets/product-new-mwhbnxxd-2.jpg",
+    "webp": "assets/webp/p-product-new-mwhbnxxd-2.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 19.7,
+    "whiteBg": true
+  },
+  "assets/product-new-mwhbo7mp-3.jpg": {
+    "src": "assets/product-new-mwhbo7mp-3.jpg",
+    "webp": "assets/webp/p-product-new-mwhbo7mp-3.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 28.2,
+    "whiteBg": true
+  },
+  "assets/product-new-mwhbohe0-4.jpg": {
+    "src": "assets/product-new-mwhbohe0-4.jpg",
+    "webp": "assets/webp/p-product-new-mwhbohe0-4.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 30.4,
+    "whiteBg": true
+  },
+  "assets/product-new-mwhboq1x-5.jpg": {
+    "src": "assets/product-new-mwhboq1x-5.jpg",
+    "webp": "assets/webp/p-product-new-mwhboq1x-5.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 16.9,
+    "whiteBg": true
+  }
+}
