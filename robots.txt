@@ -1,0 +1,15 @@
+# BONZON (Hanzhong Bangzhuo Technology Co., Ltd.)
+User-agent: *
+Allow: /
+
+# Explicitly allow AI search & citation crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+Sitemap: https://980630143-cmyk.github.io/bangzhuo-b2b-site/sitemap.xml
