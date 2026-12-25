@@ -1,6 +1,6 @@
 /* ==========================================================================
    BONZON · Official Website Interactive Controller
-   Bilingual (EN / ZH-CN), Clean Routing, 19-SKU Catalog, Native Product Sheet
+   Bilingual (EN / ZH-CN), Clean Routing, Studio Gallery, Native Product Sheet
    ========================================================================== */
 (function () {
   'use strict';
@@ -12,6 +12,24 @@
 
   const ROUTES = ['home', 'products', 'technology', 'oem', 'factory', 'contact'];
   const LIGHT_HEADER_ROUTES = new Set(['products', 'contact']);
+
+  // Six curated representative real SKUs displayed on the Flagship Homepage
+  const FLAGSHIP_IDS = [
+    'bz',
+    'new-mwhbngjo-0',
+    'bz121',
+    'new-knee-guard-sleeve',
+    'bz101',
+    'bz119'
+  ];
+
+  // Exact 4 detail gallery images with dark/non-white backgrounds where multiply should be off
+  const NON_WHITE_GALLERY = new Set([
+    'assets/fill-detail/up-bz005-gal3.jpg',
+    'assets/fill-detail/up-bg109-gal3.jpg',
+    'assets/fill-detail/up-new-knee-guard-sleeve-gal3.jpg',
+    'assets/fill-detail/up-new-armor-plate-gal5.jpg'
+  ]);
 
   /* ------------------------------------------------------------------------
      Bilingual Dictionary (Natural Industrial Brand Copy — EN & Simplified ZH)
@@ -42,10 +60,20 @@
         removedFromList: 'Removed from inquiry list'
       },
       home: {
+        heroLocator: 'BONZON · HANZHONG DIRECT MANUFACTURING',
         heroTitle: 'Impact protection, engineered to disappear.',
-        heroSub: 'Slow-rebound PU armor inserts, protective gear sets, and custom riding garments manufactured directly in Hanzhong, China.',
+        heroSub: 'Slow-rebound PU armor inserts, protective gear sets, and custom riding garments manufactured directly in Hanzhong, China for global motorcycle and sport brands.',
         ctaProducts: 'Explore Products',
         ctaOem: 'OEM / ODM',
+        l1K: 'CORE MATERIAL',
+        l1V: 'FLEXCORE™ Slow-Rebound PU',
+        l2K: 'COLD STABILITY',
+        l2V: 'Pliable after sub-zero freezing',
+        l3K: 'OEM SAMPLING',
+        l3V: 'Approx. 15 days · From 1 pc trial',
+        l4K: 'FACTORY ORIGIN',
+        l4V: 'Hanzhong, China · Est. 2020',
+        matFig: 'FIG. 01 — FLEXCORE™ perforated hexagonal slow-rebound PU core',
         matTitle: 'Pliable in motion. Instant resistance on impact.',
         matLead: 'FLEXCORE™ slow-rebound PU adapts continuously to body contours during long rides and hard movement, while dissipating shock on sudden impact—even in sub-zero cold.',
         matSpec1K: 'Behavior',
@@ -54,22 +82,48 @@
         matSpec2V: 'Remains flexible after freezing',
         matSpec3K: 'Integration',
         matSpec3V: 'Inserts, sleeves & tailored garments',
-        matLink: 'Watch freezer test & material architecture',
+        vidBtnTitle: 'Watch unedited freezer bend test',
+        vidBtnSub: 'Raw workshop clip · Sub-zero flexibility check',
         fieldTitle: 'Built for riding and action-sport brands.',
         fieldLead: 'From drop-in jacket armor sets to private-label protective apparel engineered around your patterns.',
         fieldCta: 'OEM Partnership',
+        d1T: 'Motorcycle & Track',
+        d1D: '7/11-piece suit inserts, jacket armor pockets, and complete armored riding garments.',
+        d2T: 'Off-Road & Enduro',
+        d2D: 'Articulated compression knee/elbow sleeves built for long-travel joint mobility.',
+        d3T: 'Youth & Urban Action',
+        d3D: 'Soft-core open pads and slip-on sets tailored for balance bikes, cycling, and skating.',
+        d4T: 'All-Season & Winter',
+        d4D: 'Sub-zero pliable PU formulation that stays comfortable without stiffening in freezing air.',
         sysTitle: 'Five core product systems.',
         sysLead: '19 factory-direct models across armor inserts, limb guard sets, youth protection, custom riding apparel, and modular plates.',
         sysCta: 'Browse all 19 products',
+        stageDefaultMeta: '11 models · From 1 pc trial',
+        stageMeta: {
+          inserts: '11 models · From 1 pc trial',
+          sets: '3 models · S / M / L / XL sleeves & pads',
+          kids: '2 models · Slip-on & open strap sets',
+          garments: '2 models · In-house cutting & sewing',
+          plates: '1 model · Contoured modular shell'
+        },
+        flagTitle: 'Selected production models.',
+        flagLead: 'Six representative factory-direct SKUs ready for immediate sample orders or custom private-label adaptation.',
+        flagLink: 'View complete 19-model catalog',
         facTitle: 'Direct from Hanzhong, supplied worldwide.',
         facLead: 'Founded in July 2020, Hanzhong Bangzhuo Technology unites PU material moulding, garment pattern cutting, and industrial sewing under one roof—supporting small trial runs through scaled private-label programs.',
+        cap1: 'Custom aluminum mold geometry',
+        cap2: 'Tuned hardness & thickness',
+        cap3: 'Embossed logo & retail packing',
+        cap4: 'In-house cutting & garment sewing',
         facCtaQuote: 'Start an Inquiry',
         facCtaTour: 'Tour the Factory',
         m1: 'Founded in Hanzhong, Shaanxi',
         m2v: '15 Days',
         m2: 'Typical OEM sample cycle',
         m3: 'Stock & custom product models',
-        m4: 'Global export regions served'
+        m4: 'Global export regions served',
+        wsTitle: 'Inside our Hanzhong manufacturing floor',
+        wsLink: 'Factory profile & live video tour'
       },
       cat: {
         all: 'All',
@@ -87,10 +141,11 @@
         plates: 'Contoured lightweight shells and modular guard plates'
       },
       products: {
-        title: 'Product Catalog',
-        sub: 'All 19 factory-direct models available for sample evaluation, wholesale supply, and private-label OEM customization.',
-        searchPlaceholder: 'Search model, zone, or spec...',
-        complianceShort: 'D3O-style PU core · Not D3O® branded',
+        title: 'Products',
+        sub: 'Factory-direct armor inserts, protective sets, youth gear, and custom riding garments available for trial orders and private-label OEM.',
+        patentOnly: 'Patented',
+        searchPlaceholder: 'Search model or spec...',
+        complianceShort: 'D3O-style slow-rebound PU core · Not D3O® branded',
         showing: (n, total) => `Showing ${n} of ${total} models`,
         empty: 'No matching products found.',
         reset: 'Show all products',
@@ -98,7 +153,10 @@
         colorLabel: 'Color',
         sizeLabel: 'Size',
         addToBasket: 'Add to Inquiry List',
-        inBasket: 'Added to List'
+        inBasket: 'In Inquiry List',
+        quickInquire: '+ Inquire',
+        quickAdded: 'Added',
+        oemChips: ['Custom Color', 'Mold Logo', 'Custom Size', 'Private Pack']
       },
       tech: {
         title: 'Slow-rebound elastomer architecture.',
@@ -277,10 +335,20 @@
         removedFromList: '已移出询盘清单'
       },
       home: {
+        heroLocator: '汉中邦卓 · 慢回弹防护工程直造',
         heroTitle: '柔软随形，瞬时抗冲。',
-        heroSub: '专注仿 D3O 慢回弹 PU 护甲内置件、运动护具套装及定制骑行服的源头工厂，源自陕西汉中。',
+        heroSub: '专注仿 D3O 慢回弹 PU 护甲内置件、运动护具套装及定制骑行服的源头工厂，源自陕西汉中，直供全球机车与运动品牌。',
         ctaProducts: '浏览产品系列',
         ctaOem: 'OEM / ODM 定制',
+        l1K: '核心芯材',
+        l1V: 'FLEXCORE™ 慢回弹 PU',
+        l2K: '低温实测',
+        l2V: '零下冷冻依旧柔软',
+        l3K: '打样与试单',
+        l3V: '打样 15 天 · 1 件起试',
+        l4K: '源头厂区',
+        l4V: '陕西汉中 · 始于 2020',
+        matFig: '图 01 — FLEXCORE™ 蜂窝镂空慢回弹 PU 防护芯材',
         matTitle: '常态柔韧贴合，瞬时吸能缓冲。',
         matLead: 'FLEXCORE™ 慢回弹 PU 芯材在日常骑行与高强度运动中柔软随形，遭遇瞬时冲击时迅速分散能量；即使在零下低温环境下仍保持柔韧不发硬。',
         matSpec1K: '材料特性',
@@ -289,28 +357,54 @@
         matSpec2V: '冷冻后依旧柔软弯折不脆裂',
         matSpec3K: '集成形态',
         matSpec3V: '内置护片、袖套护具与整衣缝制',
-        matLink: '查看冷冻实测视频与材料架构',
+        vidBtnTitle: '观看无剪辑工厂冷冻弯折实测',
+        vidBtnSub: '车间原片直出 · 零下柔韧度检验',
         fieldTitle: '为专业骑行与运动品牌而生。',
         fieldLead: '从夹克与赛车服内置护甲系统，到按品牌版型深度协同开发的专属护具成衣。',
         fieldCta: '了解 OEM 合作流程',
+        d1T: '机车与赛道骑行',
+        d1D: '7/11 件套赛车服护甲、夹克内袋护片与全套护甲骑行成衣。',
+        d2T: '越野与耐力摩旅',
+        d2D: '高弹针织护膝护肘袖套，兼顾大幅度关节活动与稳固防滑。',
+        d3T: '青少年与城市轮滑',
+        d3D: '专为儿童滑步车、骑行与轮滑设计的轻柔软芯护具套装。',
+        d4T: '冬季与全季户外',
+        d4D: '低温不硬化慢回弹配方，寒冷环境依然柔软贴合不脆裂。',
         sysTitle: '五大核心产品体系。',
         sysLead: '覆盖护甲内置件、成人护具套装、儿童防护、定制骑行服与护甲片，共 19 款现货及可定制款式。',
         sysCta: '查看全部 19 款产品',
+        stageDefaultMeta: '11 款常备模具 · 1 件起试单',
+        stageMeta: {
+          inserts: '11 款常备模具 · 1 件起试单',
+          sets: '3 款护具套装 · S / M / L / XL',
+          kids: '2 款儿童防护 · 套筒式与开放式',
+          garments: '2 款成衣体系 · 自有裁剪车缝',
+          plates: '1 款异形护甲片 · 支持定制尺寸'
+        },
+        flagTitle: '精选代表型号。',
+        flagLead: '六款核心工厂直供代表型号，支持小批拿样评估与品牌专属贴牌定制。',
+        flagLink: '查看全部 19 款产品目录',
         facTitle: '汉中源头直造，服务全球。',
         facLead: '汉中邦卓科技有限公司成立于 2020 年 7 月，集 PU 护甲成型、版型裁切与工业车缝于一体，从低门槛小批试单到品牌专属大货稳定交付，全链路自有厂房直控。',
+        cap1: '支持来图开模与异形结构定制',
+        cap2: '软硬度、厚度与配色按需调校',
+        cap3: '模具压印 LOGO 与零售包装定制',
+        cap4: '自有裁剪台与工业成衣车缝产线',
         facCtaQuote: '获取合作报价',
         facCtaTour: '走进汉中工厂',
         m1: '创立于陕西汉中',
         m2v: '约 15 天',
         m2: 'OEM 定制打样参考周期',
         m3: '常备现货与可定制款式',
-        m4: '服务全球 6 大出口区域'
+        m4: '服务全球 6 大出口区域',
+        wsTitle: '汉中工厂生产现场实拍',
+        wsLink: '查看工厂档案与实时视频看厂'
       },
       cat: {
-        all: '全部产品',
+        all: '全部',
         inserts: '护甲内置件',
         sets: '成人护具套装',
-        kids: '儿童护具系列',
+        kids: '儿童护具',
         garments: '定制骑行服',
         plates: '骑行护甲片'
       },
@@ -323,17 +417,21 @@
       },
       products: {
         title: '产品中心',
-        sub: '全部 19 款工厂直供型号，均支持小批拿样评估、现货批发与品牌 OEM 深度定制。',
-        searchPlaceholder: '搜索型号、防护部位或尺寸规格...',
+        sub: '全部 19 款工厂直供护甲内置件、护具套装与定制骑行服，支持拿样测试与品牌 OEM 代工。',
+        patentOnly: '仅看专利款',
+        searchPlaceholder: '搜索型号、部位或规格...',
         complianceShort: '仿 D3O 慢回弹 PU 芯材 · 非 D3O® 原厂品牌',
-        showing: (n, total) => `当前展示 ${n} / 共 ${total} 款产品`,
+        showing: (n, total) => `当前展示 ${n} / 共 ${total} 款型号`,
         empty: '未找到匹配的产品型号。',
         reset: '查看全部产品',
         related: '同系列相关款式',
         colorLabel: '可选颜色',
         sizeLabel: '可选尺码',
         addToBasket: '加入询盘清单',
-        inBasket: '已在询盘清单'
+        inBasket: '已在询盘清单',
+        quickInquire: '+ 询价',
+        quickAdded: '已加入',
+        oemChips: ['定制配色', '模压 LOGO', '尺寸可调', '品牌包装']
       },
       tech: {
         title: '慢回弹吸能弹性体技术。',
@@ -513,9 +611,11 @@
     lang: detectInitialLang(),
     route: 'home',
     category: 'all',
+    patentOnly: false,
     search: '',
+    previewCat: 'garments',
     inquiryMode: 'sample',
-    basket: loadBasket(), // [{ id, color, size }]
+    basket: loadBasket(),
     activeProductId: null,
     activeColor: '',
     activeSize: ''
@@ -552,10 +652,19 @@
     closeMenuBtn: document.getElementById('closeMenuBtn'),
     mobileMenu: document.getElementById('mobileMenu'),
 
+    systemsStageWrap: document.getElementById('systemsStageWrap'),
+    systemsStageImg: document.getElementById('systemsStageImg'),
+    systemsStageLabel: document.getElementById('systemsStageLabel'),
+    systemsStageMeta: document.getElementById('systemsStageMeta'),
+    homeSystemsList: document.getElementById('homeSystemsList'),
+    homeFlagshipGrid: document.getElementById('homeFlagshipGrid'),
+
     catTabs: document.getElementById('catTabs'),
+    patentFilterBtn: document.getElementById('patentFilterBtn'),
     catalogSearch: document.getElementById('catalogSearch'),
     catalogSearchClear: document.getElementById('catalogSearchClear'),
     catalogCountText: document.getElementById('catalogCountText'),
+    catalogTotalSup: document.getElementById('catalogTotalSup'),
     productGrid: document.getElementById('productGrid'),
     catalogEmpty: document.getElementById('catalogEmpty'),
     resetCatalogBtn: document.getElementById('resetCatalogBtn'),
@@ -572,6 +681,7 @@
     sheetThumbs: document.getElementById('sheetThumbs'),
     sheetTitle: document.getElementById('sheetTitle'),
     sheetFullName: document.getElementById('sheetFullName'),
+    sheetOemChips: document.getElementById('sheetOemChips'),
     sheetVariants: document.getElementById('sheetVariants'),
     sheetSpecs: document.getElementById('sheetSpecs'),
     sheetRelated: document.getElementById('sheetRelated'),
@@ -584,6 +694,11 @@
     basketDrawerFoot: document.getElementById('basketDrawerFoot'),
     basketGoContactBtn: document.getElementById('basketGoContactBtn'),
     basketSendWaBtn: document.getElementById('basketSendWaBtn'),
+
+    coldVideoModal: document.getElementById('coldVideoModal'),
+    coldVideoPlayer: document.getElementById('coldVideoPlayer'),
+    openColdVideoBtn: document.getElementById('openColdVideoBtn'),
+    closeColdVideoBtn: document.getElementById('closeColdVideoBtn'),
 
     contactBasketBox: document.getElementById('contactBasketBox'),
     contactBasketChips: document.getElementById('contactBasketChips'),
@@ -601,7 +716,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     Toast Feedback
+     Toast & Copy
      ------------------------------------------------------------------------ */
   let toastTimer = null;
   function showToast(msg) {
@@ -633,7 +748,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Header Visual Adaptation (Transparent Dark on Hero, Solid Adaptive Elsewhere)
+     Header Visual Tone
      ------------------------------------------------------------------------ */
   function updateHeaderTone() {
     const y = window.scrollY || 0;
@@ -701,6 +816,160 @@
   }
 
   /* ------------------------------------------------------------------------
+     Product Text Cleaners & Helpers
+     ------------------------------------------------------------------------ */
+  function pName(p) {
+    return state.lang === 'zh' ? p.nameZh : p.nameEn;
+  }
+
+  function pFullName(p) {
+    return state.lang === 'zh' ? p.fullNameZh : p.fullNameEn;
+  }
+
+  function pFamily(p) {
+    return state.lang === 'zh' ? p.familyZh : p.familyEn;
+  }
+
+  // Strip repetitive platform suffixes on grid cards so specs read clean & scannable
+  function pCardSpec(p) {
+    const raw = state.lang === 'zh' ? p.specZh : p.specEn;
+    return raw
+      .replace(/\s*·\s*(FLEXCORE™ PU|SOFTFORM™|GARMENT INTEGRATION™)/g, '')
+      .replace(/D3O-style PU 芯材\s*·\s*/g, '')
+      .replace(/D3O-style PU core\s*·\s*/gi, '')
+      .trim() || raw;
+  }
+
+  function pSpecFull(p) {
+    return state.lang === 'zh' ? p.specZh : p.specEn;
+  }
+
+  function pTrial(p) {
+    return state.lang === 'zh' ? p.trialZh : p.trialEn;
+  }
+
+  function pSpecs(p) {
+    return state.lang === 'zh' ? (p.specsZh || []) : (p.specsEn || []);
+  }
+
+  function isInBasket(id) {
+    return state.basket.some((item) => item.id === id);
+  }
+
+  /* ------------------------------------------------------------------------
+     Shared Studio Plinth Card Template (Home Flagship + #products)
+     ------------------------------------------------------------------------ */
+  function renderStudioCard(p) {
+    const added = isInBasket(p.id);
+    const hasHover = Boolean(p.hoverImg && p.hoverImg !== p.cardImg);
+    const patentHtml = p.patent
+      ? `<span class="patent-micro">${esc(t('common.patent'))}</span>`
+      : '';
+    const hoverHtml = hasHover
+      ? `<img class="hover-img" src="${esc(p.hoverImg)}" alt="" loading="lazy">`
+      : '';
+    const btnText = added ? t('products.quickAdded') : t('products.quickInquire');
+
+    return `<article class="studio-card${hasHover ? ' has-hover' : ''}" data-product-card="${esc(p.id)}">
+      <button type="button" class="studio-plinth" data-open-product="${esc(p.id)}" aria-label="${esc(pName(p))}">
+        ${patentHtml}
+        <img class="primary-img" src="${esc(p.cardImg)}" alt="${esc(pName(p))}" loading="lazy">
+        ${hoverHtml}
+      </button>
+      <div class="studio-meta">
+        <button type="button" class="studio-name" data-open-product="${esc(p.id)}">${esc(pName(p))}</button>
+        <div class="studio-spec">${esc(pCardSpec(p))}</div>
+        <div class="studio-foot">
+          <span class="studio-trial">${esc(pTrial(p))}</span>
+          <button type="button" class="inquire-inline-btn${added ? ' is-added' : ''}" data-quick-add="${esc(p.id)}">${esc(btnText)}</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  /* ------------------------------------------------------------------------
+     Homepage Chapter 4 Interactive Preview + Chapter 5 Flagship 6-SKU Grid
+     ------------------------------------------------------------------------ */
+  function setSystemsPreview(row) {
+    if (!row || !el.systemsStageImg) return;
+    const imgSrc = row.dataset.previewImg;
+    const contain = row.dataset.previewContain === 'true';
+    const key = row.dataset.previewKey || 'garments';
+    state.previewCat = key;
+
+    el.homeSystemsList.querySelectorAll('.system-row').forEach((r) => {
+      r.classList.toggle('is-preview', r === row);
+    });
+
+    el.systemsStageWrap.classList.toggle('is-contained', contain);
+    if (el.systemsStageImg.getAttribute('src') !== imgSrc) {
+      el.systemsStageImg.src = imgSrc;
+    }
+    el.systemsStageLabel.textContent = t('cat.' + key);
+    el.systemsStageMeta.textContent = I18N[state.lang].home.stageMeta[key] || '';
+  }
+
+  function renderHomeFlagship() {
+    if (!el.homeFlagshipGrid) return;
+    const picks = FLAGSHIP_IDS.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+    el.homeFlagshipGrid.innerHTML = picks.map(renderStudioCard).join('');
+  }
+
+  /* ------------------------------------------------------------------------
+     Catalog Rendering (#products)
+     ------------------------------------------------------------------------ */
+  function renderCategoryTabs() {
+    const counts = { all: PRODUCTS.length };
+    PRODUCTS.forEach((p) => {
+      counts[p.category] = (counts[p.category] || 0) + 1;
+    });
+
+    const order = ['all', 'inserts', 'sets', 'kids', 'garments', 'plates'];
+    el.catTabs.innerHTML = order.map((key) => {
+      const active = state.category === key ? ' is-active' : '';
+      return `<button type="button" class="cat-tab${active}" role="tab" aria-selected="${state.category === key}" data-cat="${key}">
+        <span>${esc(t('cat.' + key))}</span>
+        <span class="count">${counts[key] || 0}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function getFilteredProducts() {
+    const q = state.search.trim().toLowerCase();
+    return PRODUCTS.filter((p) => {
+      if (state.category !== 'all' && p.category !== state.category) return false;
+      if (state.patentOnly && !p.patent) return false;
+      if (!q) return true;
+      const haystack = [
+        p.id, p.nameEn, p.nameZh, p.fullNameEn, p.fullNameZh,
+        p.specEn, p.specZh, p.familyEn, p.familyZh,
+        ...(p.specsEn || []).flat(),
+        ...(p.specsZh || []).flat()
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    });
+  }
+
+  function renderCatalog() {
+    const items = getFilteredProducts();
+    const showingFn = I18N[state.lang].products.showing;
+    el.catalogCountText.textContent = showingFn(items.length, PRODUCTS.length);
+    if (el.catalogTotalSup) el.catalogTotalSup.textContent = String(items.length);
+    el.catalogSearchClear.hidden = !state.search.trim();
+    el.patentFilterBtn.classList.toggle('is-active', state.patentOnly);
+    el.patentFilterBtn.setAttribute('aria-pressed', String(state.patentOnly));
+
+    if (!items.length) {
+      el.productGrid.innerHTML = '';
+      el.catalogEmpty.hidden = false;
+      return;
+    }
+
+    el.catalogEmpty.hidden = true;
+    el.productGrid.innerHTML = items.map(renderStudioCard).join('');
+  }
+
+  /* ------------------------------------------------------------------------
      Translations Application
      ------------------------------------------------------------------------ */
   function applyLanguage() {
@@ -722,6 +991,11 @@
       }
     });
 
+    // Keep Chapter 4 active preview caption synced to language
+    const activeRow = el.homeSystemsList && el.homeSystemsList.querySelector(`.system-row[data-preview-key="${state.previewCat}"]`);
+    if (activeRow) setSystemsPreview(activeRow);
+
+    renderHomeFlagship();
     renderCategoryTabs();
     renderCatalog();
     renderFaq();
@@ -732,120 +1006,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     Product Helpers
+     Product Detail Sheet
      ------------------------------------------------------------------------ */
-  function pName(p) {
-    return state.lang === 'zh' ? p.nameZh : p.nameEn;
+  function setMainSheetImg(src, alt) {
+    el.sheetMainImg.src = src;
+    if (alt !== undefined) el.sheetMainImg.alt = alt;
+    // Apply seamless multiply blend ONLY on verified white-background cutouts
+    const shouldBlend = !NON_WHITE_GALLERY.has(src);
+    el.sheetMainImg.classList.toggle('img-blend', shouldBlend);
   }
 
-  function pFullName(p) {
-    return state.lang === 'zh' ? p.fullNameZh : p.fullNameEn;
-  }
-
-  function pFamily(p) {
-    return state.lang === 'zh' ? p.familyZh : p.familyEn;
-  }
-
-  function pSpec(p) {
-    return state.lang === 'zh' ? p.specZh : p.specEn;
-  }
-
-  function pTrial(p) {
-    return state.lang === 'zh' ? p.trialZh : p.trialEn;
-  }
-
-  function pSpecs(p) {
-    return state.lang === 'zh' ? (p.specsZh || []) : (p.specsEn || []);
-  }
-
-  function isInBasket(id) {
-    return state.basket.some((item) => item.id === id);
-  }
-
-  /* ------------------------------------------------------------------------
-     Catalog Rendering (#products)
-     ------------------------------------------------------------------------ */
-  function renderCategoryTabs() {
-    const counts = { all: PRODUCTS.length };
-    PRODUCTS.forEach((p) => {
-      counts[p.category] = (counts[p.category] || 0) + 1;
-    });
-
-    const order = ['all', 'inserts', 'sets', 'kids', 'garments', 'plates'];
-    el.catTabs.innerHTML = order.map((key) => {
-      const active = state.category === key ? ' is-active' : '';
-      return `<button type="button" class="cat-pill${active}" role="tab" aria-selected="${state.category === key}" data-cat="${key}">
-        <span>${esc(t('cat.' + key))}</span>
-        <span class="count">${counts[key] || 0}</span>
-      </button>`;
-    }).join('');
-  }
-
-  function getFilteredProducts() {
-    const q = state.search.trim().toLowerCase();
-    return PRODUCTS.filter((p) => {
-      if (state.category !== 'all' && p.category !== state.category) return false;
-      if (!q) return true;
-      const haystack = [
-        p.id, p.nameEn, p.nameZh, p.fullNameEn, p.fullNameZh,
-        p.specEn, p.specZh, p.familyEn, p.familyZh,
-        ...(p.specsEn || []).flat(),
-        ...(p.specsZh || []).flat()
-      ].join(' ').toLowerCase();
-      return haystack.includes(q);
-    });
-  }
-
-  function renderCatalog() {
-    const items = getFilteredProducts();
-    const showingFn = I18N[state.lang].products.showing;
-    el.catalogCountText.textContent = showingFn(items.length, PRODUCTS.length);
-    el.catalogSearchClear.hidden = !state.search.trim();
-
-    if (!items.length) {
-      el.productGrid.innerHTML = '';
-      el.catalogEmpty.hidden = false;
-      return;
-    }
-
-    el.catalogEmpty.hidden = true;
-    el.productGrid.innerHTML = items.map((p) => {
-      const added = isInBasket(p.id);
-      const hasHover = Boolean(p.hoverImg && p.hoverImg !== p.cardImg);
-      const patentHtml = p.patent
-        ? `<span class="patent-tag">${esc(t('common.patent'))}</span>`
-        : '';
-      const hoverHtml = hasHover
-        ? `<img class="hover-img" src="${esc(p.hoverImg)}" alt="" loading="lazy">`
-        : '';
-
-      const addIcon = added
-        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>`
-        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
-
-      return `<article class="product-card${hasHover ? ' has-hover' : ''}" data-product-card="${esc(p.id)}">
-        <button type="button" class="product-thumb-btn" data-open-product="${esc(p.id)}" aria-label="${esc(pName(p))}">
-          ${patentHtml}
-          <img class="primary-img" src="${esc(p.cardImg)}" alt="${esc(pName(p))}" loading="lazy">
-          ${hoverHtml}
-        </button>
-        <div class="product-info">
-          <button type="button" class="product-name" data-open-product="${esc(p.id)}">${esc(pName(p))}</button>
-          <div class="product-spec">${esc(pSpec(p))}</div>
-          <div class="product-foot">
-            <span class="product-trial">${esc(pTrial(p))}</span>
-            <button type="button" class="quick-add-btn${added ? ' is-added' : ''}" data-quick-add="${esc(p.id)}" aria-label="${esc(added ? t('products.inBasket') : t('products.addToBasket'))}">
-              ${addIcon}
-            </button>
-          </div>
-        </div>
-      </article>`;
-    }).join('');
-  }
-
-  /* ------------------------------------------------------------------------
-     Product Detail Sheet (Bottom Sheet on Mobile / Centered Modal on Desktop)
-     ------------------------------------------------------------------------ */
   function openProductSheet(id) {
     const p = PRODUCTS.find((item) => item.id === id);
     if (!p) return;
@@ -856,9 +1026,7 @@
 
     renderProductSheet(id, false);
     el.sheetBackdrop.hidden = false;
-    requestAnimationFrame(() => {
-      el.sheetBackdrop.classList.add('is-open');
-    });
+    requestAnimationFrame(() => el.sheetBackdrop.classList.add('is-open'));
     document.body.classList.add('no-scroll');
   }
 
@@ -873,15 +1041,19 @@
 
     el.sheetFamily.textContent = pFamily(p) + (p.patent ? ' · ' + t('common.patent') : '');
     el.sheetTitle.textContent = pName(p);
+
     const full = pFullName(p);
     const isKeywordStuffed = state.lang === 'zh' && full.length > 22;
-    const subtitle = isKeywordStuffed ? pSpec(p) : (full && full !== pName(p) ? full : pSpec(p));
+    const subtitle = isKeywordStuffed ? pSpecFull(p) : (full && full !== pName(p) ? full : pSpecFull(p));
     el.sheetFullName.textContent = subtitle || '';
     el.sheetFullName.hidden = !el.sheetFullName.textContent;
 
+    // OEM capability micro-chips
+    const chips = I18N[state.lang].products.oemChips || [];
+    el.sheetOemChips.innerHTML = chips.map((c) => `<span class="oem-chip">${esc(c)}</span>`).join('');
+
     const imgs = (p.gallery && p.gallery.length ? p.gallery : [p.cardImg]).filter(Boolean);
-    el.sheetMainImg.src = imgs[0];
-    el.sheetMainImg.alt = pName(p);
+    setMainSheetImg(imgs[0], pName(p));
 
     el.sheetThumbs.innerHTML = imgs.length > 1
       ? imgs.map((src, idx) => `<button type="button" class="sheet-thumb${idx === 0 ? ' is-active' : ''}" data-thumb-src="${esc(src)}" aria-label="View image ${idx + 1}">
@@ -889,7 +1061,6 @@
         </button>`).join('')
       : '';
 
-    // Variants (Color / Size pills)
     let variantHtml = '';
     if (p.colors && p.colors.length) {
       variantHtml += `<div class="variant-block">
@@ -909,7 +1080,6 @@
     }
     el.sheetVariants.innerHTML = variantHtml;
 
-    // Specs
     el.sheetSpecs.innerHTML = pSpecs(p).map(([k, v]) => `
       <div class="sheet-spec-row">
         <dt>${esc(k)}</dt>
@@ -917,14 +1087,13 @@
       </div>
     `).join('');
 
-    // Related models (same category, excluding current)
     const related = PRODUCTS.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 3);
     const relWrap = document.getElementById('sheetRelatedWrap');
     if (related.length) {
       relWrap.hidden = false;
       el.sheetRelated.innerHTML = related.map((r) => `
         <button type="button" class="related-mini" data-open-product="${esc(r.id)}">
-          <img src="${esc(r.cardImg)}" alt="${esc(pName(r))}" loading="lazy">
+          <div class="related-mini-box"><img src="${esc(r.cardImg)}" alt="${esc(pName(r))}" loading="lazy"></div>
           <span>${esc(pName(r))}</span>
         </button>
       `).join('');
@@ -955,11 +1124,11 @@
       el.sheetBackdrop.hidden = true;
       state.activeProductId = null;
       syncScrollLock();
-    }, 280);
+    }, 260);
   }
 
   /* ------------------------------------------------------------------------
-     Inquiry Basket Drawer & Contact Synchronization
+     Inquiry Basket Drawer & Synchronization
      ------------------------------------------------------------------------ */
   function toggleBasketItem(id, color, size) {
     const idx = state.basket.findIndex((item) => item.id === id);
@@ -972,6 +1141,7 @@
     }
     saveBasket();
     renderBasketUI();
+    renderHomeFlagship();
     renderCatalog();
     if (state.activeProductId === id) {
       const p = PRODUCTS.find((x) => x.id === id);
@@ -983,6 +1153,7 @@
     state.basket.splice(idx, 1);
     saveBasket();
     renderBasketUI();
+    renderHomeFlagship();
     renderCatalog();
     if (state.activeProductId) {
       const p = PRODUCTS.find((x) => x.id === state.activeProductId);
@@ -1004,7 +1175,6 @@
     el.headerBasketCount.hidden = count === 0;
     updateFloatingBar();
 
-    // Drawer content
     if (!count) {
       el.basketDrawerBody.innerHTML = `<div class="empty-state" style="padding: 48px 10px;">
         <p>${esc(t('basket.empty'))}</p>
@@ -1018,7 +1188,7 @@
         if (!p) return '';
         const meta = [entry.color, entry.size, pTrial(p)].filter(Boolean).join(' · ');
         return `<div class="basket-item">
-          <img src="${esc(p.cardImg)}" alt="${esc(pName(p))}">
+          <div class="basket-item-imgbox"><img src="${esc(p.cardImg)}" alt="${esc(pName(p))}"></div>
           <div>
             <div class="basket-item-name">${esc(pName(p))}</div>
             <div class="basket-item-meta">${esc(meta)}</div>
@@ -1030,7 +1200,6 @@
       }).join('');
     }
 
-    // Contact form selected items box
     el.contactBasketBox.hidden = count === 0;
     if (count > 0) {
       el.contactBasketChips.innerHTML = state.basket.map((entry, idx) => {
@@ -1058,11 +1227,31 @@
     setTimeout(() => {
       el.basketBackdrop.hidden = true;
       syncScrollLock();
-    }, 280);
+    }, 260);
   }
 
   /* ------------------------------------------------------------------------
-     Mobile Navigation Drawer
+     Cold-Test Inline Video Modal
+     ------------------------------------------------------------------------ */
+  function openColdVideo() {
+    el.coldVideoModal.hidden = false;
+    requestAnimationFrame(() => el.coldVideoModal.classList.add('is-open'));
+    document.body.classList.add('no-scroll');
+    try { el.coldVideoPlayer.play(); } catch (_) {}
+  }
+
+  function closeColdVideo() {
+    if (!el.coldVideoModal.classList.contains('is-open')) return;
+    try { el.coldVideoPlayer.pause(); } catch (_) {}
+    el.coldVideoModal.classList.remove('is-open');
+    setTimeout(() => {
+      el.coldVideoModal.hidden = true;
+      syncScrollLock();
+    }, 200);
+  }
+
+  /* ------------------------------------------------------------------------
+     Mobile Menu & Lightbox
      ------------------------------------------------------------------------ */
   function openMobileMenu() {
     el.mobileMenu.hidden = false;
@@ -1078,12 +1267,9 @@
     setTimeout(() => {
       el.mobileMenu.hidden = true;
       syncScrollLock();
-    }, 260);
+    }, 250);
   }
 
-  /* ------------------------------------------------------------------------
-     Lightbox Zoom
-     ------------------------------------------------------------------------ */
   function openLightbox(src, alt) {
     el.lightboxImg.src = src;
     el.lightboxImg.alt = alt || '';
@@ -1098,7 +1284,7 @@
     setTimeout(() => {
       el.lightbox.hidden = true;
       syncScrollLock();
-    }, 200);
+    }, 180);
   }
 
   function syncScrollLock() {
@@ -1106,12 +1292,13 @@
       el.mobileMenu.classList.contains('is-open') ||
       el.sheetBackdrop.classList.contains('is-open') ||
       el.basketBackdrop.classList.contains('is-open') ||
+      el.coldVideoModal.classList.contains('is-open') ||
       el.lightbox.classList.contains('is-open');
     document.body.classList.toggle('no-scroll', anyOpen);
   }
 
   /* ------------------------------------------------------------------------
-     Inquiry Summary Builder (WhatsApp / Email / WeChat Copy)
+     Inquiry Summary Builder
      ------------------------------------------------------------------------ */
   function buildInquiryMessage(fromForm) {
     const isZh = state.lang === 'zh';
@@ -1149,7 +1336,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     FAQ Accordion (#contact)
+     FAQ Accordion
      ------------------------------------------------------------------------ */
   function renderFaq() {
     const items = I18N[state.lang].faq.items;
@@ -1169,8 +1356,19 @@
   /* ------------------------------------------------------------------------
      Event Delegation
      ------------------------------------------------------------------------ */
+  if (el.homeSystemsList) {
+    el.homeSystemsList.addEventListener('pointerenter', (e) => {
+      const row = e.target.closest('.system-row');
+      if (row) setSystemsPreview(row);
+    }, true);
+
+    el.homeSystemsList.addEventListener('focusin', (e) => {
+      const row = e.target.closest('.system-row');
+      if (row) setSystemsPreview(row);
+    });
+  }
+
   document.addEventListener('click', (e) => {
-    // Route navigation links
     const navTarget = e.target.closest('[data-nav]');
     if (navTarget) {
       e.preventDefault();
@@ -1178,10 +1376,10 @@
       return;
     }
 
-    // Homepage 5-system category jump
     const catJump = e.target.closest('[data-cat-jump]');
     if (catJump) {
       state.category = catJump.dataset.catJump;
+      state.patentOnly = false;
       state.search = '';
       el.catalogSearch.value = '';
       renderCategoryTabs();
@@ -1190,7 +1388,6 @@
       return;
     }
 
-    // Category filter tabs inside #products
     const catTab = e.target.closest('[data-cat]');
     if (catTab) {
       state.category = catTab.dataset.cat;
@@ -1199,14 +1396,12 @@
       return;
     }
 
-    // Open product detail sheet
     const openProd = e.target.closest('[data-open-product]');
     if (openProd) {
       openProductSheet(openProd.dataset.openProduct);
       return;
     }
 
-    // Quick add/remove from product grid
     const quickAdd = e.target.closest('[data-quick-add]');
     if (quickAdd) {
       e.stopPropagation();
@@ -1216,15 +1411,13 @@
       return;
     }
 
-    // Sheet thumbnail switch
     const thumb = e.target.closest('[data-thumb-src]');
     if (thumb) {
-      el.sheetMainImg.src = thumb.dataset.thumbSrc;
+      setMainSheetImg(thumb.dataset.thumbSrc);
       el.sheetThumbs.querySelectorAll('.sheet-thumb').forEach((b) => b.classList.toggle('is-active', b === thumb));
       return;
     }
 
-    // Sheet variant pickers
     const pickColor = e.target.closest('[data-pick-color]');
     if (pickColor && state.activeProductId) {
       state.activeColor = pickColor.dataset.pickColor;
@@ -1239,27 +1432,23 @@
       return;
     }
 
-    // Remove basket item
     const rem = e.target.closest('[data-remove-basket]');
     if (rem) {
       removeBasketIndex(Number(rem.dataset.removeBasket));
       return;
     }
 
-    // Basket empty CTA
     if (e.target.closest('#basketBrowseBtn')) {
       closeBasketDrawer();
       navigate('products');
       return;
     }
 
-    // Copy WeChat ID
     if (e.target.closest('[data-copy-wechat]')) {
       copyText(WECHAT_ID, t('common.copiedWechat'));
       return;
     }
 
-    // Contact inquiry mode tabs
     const modeTab = e.target.closest('[data-inquiry-mode]');
     if (modeTab) {
       state.inquiryMode = modeTab.dataset.inquiryMode;
@@ -1269,7 +1458,6 @@
       return;
     }
 
-    // FAQ accordion toggle
     const faqBtn = e.target.closest('.faq-q');
     if (faqBtn) {
       const item = faqBtn.closest('.faq-item');
@@ -1284,6 +1472,12 @@
     state.lang = state.lang === 'zh' ? 'en' : 'zh';
     try { localStorage.setItem('bonzon_lang', state.lang); } catch (_) {}
     applyLanguage();
+  });
+
+  // Patent-only filter toggle
+  el.patentFilterBtn.addEventListener('click', () => {
+    state.patentOnly = !state.patentOnly;
+    renderCatalog();
   });
 
   // Search input
@@ -1301,30 +1495,42 @@
 
   el.resetCatalogBtn.addEventListener('click', () => {
     state.category = 'all';
+    state.patentOnly = false;
     state.search = '';
     el.catalogSearch.value = '';
     renderCategoryTabs();
     renderCatalog();
   });
 
-  // Mobile Menu controls
+  // Mobile Menu
   el.openMenuBtn.addEventListener('click', openMobileMenu);
   el.closeMenuBtn.addEventListener('click', closeMobileMenu);
 
-  // Sheet controls
+  // Cold Video Modal
+  if (el.openColdVideoBtn) el.openColdVideoBtn.addEventListener('click', openColdVideo);
+  if (el.closeColdVideoBtn) el.closeColdVideoBtn.addEventListener('click', closeColdVideo);
+  if (el.coldVideoModal) {
+    el.coldVideoModal.addEventListener('click', (e) => {
+      if (e.target === el.coldVideoModal) closeColdVideo();
+    });
+  }
+
+  // Product Detail Sheet
   el.closeSheetBtn.addEventListener('click', closeProductSheet);
   el.sheetBackdrop.addEventListener('click', (e) => {
     if (e.target === el.sheetBackdrop) closeProductSheet();
   });
   el.sheetMainImgWrap.addEventListener('click', () => {
-    if (el.sheetMainImg.src) openLightbox(el.sheetMainImg.src, el.sheetMainImg.alt);
+    if (el.sheetMainImg.src && !el.sheetMainImg.src.startsWith('data:')) {
+      openLightbox(el.sheetMainImg.src, el.sheetMainImg.alt);
+    }
   });
   el.sheetAddBasketBtn.addEventListener('click', () => {
     if (!state.activeProductId) return;
     toggleBasketItem(state.activeProductId, state.activeColor, state.activeSize);
   });
 
-  // Basket Drawer controls
+  // Basket Drawer
   el.openBasketBtn.addEventListener('click', openBasketDrawer);
   el.floatingReviewBtn.addEventListener('click', openBasketDrawer);
   el.closeBasketBtn.addEventListener('click', closeBasketDrawer);
@@ -1343,10 +1549,11 @@
     state.basket = [];
     saveBasket();
     renderBasketUI();
+    renderHomeFlagship();
     renderCatalog();
   });
 
-  // Contact submission buttons
+  // Contact Submit Actions
   el.sendWhatsappBtn.addEventListener('click', () => {
     const msg = buildInquiryMessage(true);
     window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
@@ -1362,22 +1569,22 @@
     copyText(buildInquiryMessage(true), t('common.copiedSummary'));
   });
 
-  // Lightbox close
+  // Lightbox
   el.closeLightboxBtn.addEventListener('click', closeLightbox);
   el.lightbox.addEventListener('click', (e) => {
     if (e.target === el.lightbox) closeLightbox();
   });
 
-  // Escape key dismissal
+  // Escape Key
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (el.lightbox.classList.contains('is-open')) return closeLightbox();
+    if (el.coldVideoModal.classList.contains('is-open')) return closeColdVideo();
     if (el.sheetBackdrop.classList.contains('is-open')) return closeProductSheet();
     if (el.basketBackdrop.classList.contains('is-open')) return closeBasketDrawer();
     if (el.mobileMenu.classList.contains('is-open')) return closeMobileMenu();
   });
 
-  // Hashchange & scroll listeners
   window.addEventListener('hashchange', () => {
     const parsed = parseHash();
     navigate(parsed.route, { skipHash: true });
@@ -1389,6 +1596,10 @@
   /* ------------------------------------------------------------------------
      Initial Boot
      ------------------------------------------------------------------------ */
+  // Initialize Chapter 4 stage cleanly to Garments studio-suit (high-res default!)
+  const defaultRow = el.homeSystemsList && el.homeSystemsList.querySelector('.system-row[data-preview-key="garments"]');
+  if (defaultRow) setSystemsPreview(defaultRow);
+
   applyLanguage();
   const initial = parseHash();
   navigate(initial.route, { skipHash: true, keepScroll: true });

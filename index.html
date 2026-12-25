@@ -95,7 +95,7 @@
          =================================================================== -->
     <section class="view is-active" id="view-home" data-view="home">
 
-      <!-- Chapter 1: Monumental Hero -->
+      <!-- Chapter 1: Monumental Hero + Architectural Engineering Ledger -->
       <section class="hero">
         <div class="hero-media">
           <img src="assets/brand/hero-armor.jpg" alt="BONZON matte black 3D hexagonal slow-rebound PU back and shoulder armor" fetchpriority="high">
@@ -103,8 +103,9 @@
         <div class="hero-body">
           <div class="container">
             <div class="hero-copy">
+              <div class="hero-locator" data-i18n="home.heroLocator">BONZON · HANZHONG DIRECT MANUFACTURING</div>
               <h1 class="hero-title" data-i18n="home.heroTitle">Impact protection, engineered to disappear.</h1>
-              <p class="hero-sub" data-i18n="home.heroSub">Slow-rebound PU armor inserts, protective gear sets, and custom riding garments manufactured directly in Hanzhong, China.</p>
+              <p class="hero-sub" data-i18n="home.heroSub">Slow-rebound PU armor inserts, protective gear sets, and custom riding garments manufactured directly in Hanzhong, China for global motorcycle and sport brands.</p>
               <div class="hero-actions">
                 <a href="#products" class="btn btn-white" data-nav="products" data-i18n="home.ctaProducts">Explore Products</a>
                 <a href="#oem" class="btn btn-ghost-inv" data-nav="oem" data-i18n="home.ctaOem">OEM / ODM</a>
@@ -112,14 +113,39 @@
             </div>
           </div>
         </div>
+        <div class="hero-ledger">
+          <div class="container">
+            <div class="hero-ledger-grid">
+              <div class="hero-ledger-item">
+                <div class="hero-ledger-k" data-i18n="home.l1K">CORE MATERIAL</div>
+                <div class="hero-ledger-v" data-i18n="home.l1V">FLEXCORE™ Slow-Rebound PU</div>
+              </div>
+              <div class="hero-ledger-item">
+                <div class="hero-ledger-k" data-i18n="home.l2K">COLD STABILITY</div>
+                <div class="hero-ledger-v" data-i18n="home.l2V">Pliable after sub-zero freezing</div>
+              </div>
+              <div class="hero-ledger-item">
+                <div class="hero-ledger-k" data-i18n="home.l3K">OEM SAMPLING</div>
+                <div class="hero-ledger-v" data-i18n="home.l3V">Approx. 15 days · From 1 pc trial</div>
+              </div>
+              <div class="hero-ledger-item">
+                <div class="hero-ledger-k" data-i18n="home.l4K">FACTORY ORIGIN</div>
+                <div class="hero-ledger-v" data-i18n="home.l4V">Hanzhong, China · Est. 2020</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- Chapter 2: Material Science -->
+      <!-- Chapter 2: Material Science + Inline Cold-Test Video + 3-State Mechanism -->
       <section class="chapter-porcelain">
         <div class="container">
           <div class="editorial-split">
-            <figure class="editorial-frame">
-              <img src="assets/brand/material-flex.jpg" alt="Hands flexing a BONZON perforated slow-rebound PU insert" loading="lazy">
+            <figure>
+              <div class="editorial-frame">
+                <img src="assets/brand/material-flex.jpg" alt="Hands flexing a BONZON perforated slow-rebound PU insert" loading="lazy">
+              </div>
+              <figcaption class="figure-note" data-i18n="home.matFig">FIG. 01 — FLEXCORE™ perforated hexagonal slow-rebound PU core</figcaption>
             </figure>
 
             <div>
@@ -141,152 +167,265 @@
                 </div>
               </dl>
 
-              <div class="chapter-action">
-                <a href="#technology" class="text-link" data-nav="technology">
-                  <span data-i18n="home.matLink">Watch freezer test &amp; material architecture</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
-                  </svg>
-                </a>
-              </div>
+              <button type="button" class="cold-test-trigger" id="openColdVideoBtn">
+                <span class="cold-test-left">
+                  <span class="play-disc" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                  </span>
+                  <span>
+                    <span class="cold-test-title" style="display:block;" data-i18n="home.vidBtnTitle">Watch unedited freezer bend test</span>
+                    <span class="cold-test-meta" style="display:block;" data-i18n="home.vidBtnSub">Raw workshop clip · Sub-zero flexibility check</span>
+                  </span>
+                </span>
+                <span class="cold-test-dur">0:54</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mechanism-band">
+            <div>
+              <div class="mech-num">01</div>
+              <h3 class="mech-title" data-i18n="tech.s1Title">Conform in motion</h3>
+              <p class="mech-desc" data-i18n="tech.s1Desc">Under normal body heat and slow flexion, the perforated PU matrix bends naturally with elbows, knees, and spine—avoiding rigid shell bulk.</p>
+            </div>
+            <div>
+              <div class="mech-num">02</div>
+              <h3 class="mech-title" data-i18n="tech.s2Title">Disperse sudden impact</h3>
+              <p class="mech-desc" data-i18n="tech.s2Desc">Under high-velocity impact, the rate-sensitive elastomer increases resistance immediately, spreading force across the geometry rather than concentrating it at one point.</p>
+            </div>
+            <div>
+              <div class="mech-num">03</div>
+              <h3 class="mech-title" data-i18n="tech.s3Title">Return without permanent set</h3>
+              <p class="mech-desc" data-i18n="tech.s3Desc">Slow-rebound recovery restores the pad's original profile after compression, ready for repeated daily use across seasons.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Chapter 3: Full-Bleed Field Editorial -->
-      <section class="chapter-campaign">
-        <div class="campaign-media">
-          <img src="assets/brand/moto-editorial.jpg" alt="Rider in technical riding jacket beside a motorcycle on a mountain road" loading="lazy">
-        </div>
-        <div class="campaign-content">
+      <!-- Chapter 3: Full-Bleed Field Editorial + 4 Riding Disciplines -->
+      <div class="chapter-campaign-wrap">
+        <section class="chapter-campaign">
+          <div class="campaign-media">
+            <img src="assets/brand/moto-editorial.jpg" alt="Rider in technical riding jacket beside a motorcycle on a mountain road" loading="lazy">
+          </div>
+          <div class="campaign-content">
+            <div class="container">
+              <div class="campaign-grid">
+                <div class="campaign-copy">
+                  <h2 class="section-title" data-i18n="home.fieldTitle">Built for riding and action-sport brands.</h2>
+                  <p data-i18n="home.fieldLead">From drop-in jacket armor sets to private-label protective apparel engineered around your patterns.</p>
+                </div>
+                <div>
+                  <a href="#oem" class="btn btn-white" data-nav="oem" data-i18n="home.fieldCta">OEM Partnership</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="disciplines-band">
           <div class="container">
-            <div class="campaign-grid">
-              <div class="campaign-copy">
-                <h2 class="section-title" data-i18n="home.fieldTitle">Built for riding and action-sport brands.</h2>
-                <p data-i18n="home.fieldLead">From drop-in jacket armor sets to private-label protective apparel engineered around your patterns.</p>
+            <div class="disciplines-grid">
+              <div class="discipline-item">
+                <div class="discipline-num">01</div>
+                <div class="discipline-title" data-i18n="home.d1T">Motorcycle &amp; Track</div>
+                <p class="discipline-desc" data-i18n="home.d1D">7/11-piece suit inserts, jacket armor pockets, and complete armored riding garments.</p>
               </div>
-              <div>
-                <a href="#oem" class="btn btn-ghost-inv" data-nav="oem" data-i18n="home.fieldCta">OEM Partnership</a>
+              <div class="discipline-item">
+                <div class="discipline-num">02</div>
+                <div class="discipline-title" data-i18n="home.d2T">Off-Road &amp; Enduro</div>
+                <p class="discipline-desc" data-i18n="home.d2D">Articulated compression knee/elbow sleeves built for long-travel joint mobility.</p>
+              </div>
+              <div class="discipline-item">
+                <div class="discipline-num">03</div>
+                <div class="discipline-title" data-i18n="home.d3T">Youth &amp; Urban Action</div>
+                <p class="discipline-desc" data-i18n="home.d3D">Soft-core open pads and slip-on sets tailored for balance bikes, cycling, and skating.</p>
+              </div>
+              <div class="discipline-item">
+                <div class="discipline-num">04</div>
+                <div class="discipline-title" data-i18n="home.d4T">All-Season &amp; Winter</div>
+                <p class="discipline-desc" data-i18n="home.d4D">Sub-zero pliable PU formulation that stays comfortable without stiffening in freezing air.</p>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- Chapter 4: Product Architecture Index -->
+      <!-- Chapter 4: Interactive 5-System Product Architecture (Swiss-Grid Aligned) -->
       <section class="chapter-white">
         <div class="container">
-          <div class="systems-header">
-            <h2 class="section-title" data-i18n="home.sysTitle">Five core product systems.</h2>
-            <p class="section-lead" data-i18n="home.sysLead">19 factory-direct models across armor inserts, limb guard sets, youth protection, custom riding apparel, and modular plates.</p>
+          <div class="section-bar-head">
+            <div>
+              <h2 class="section-title" data-i18n="home.sysTitle">Five core product systems.</h2>
+              <p class="section-lead" data-i18n="home.sysLead">19 factory-direct models across armor inserts, limb guard sets, youth protection, custom riding apparel, and modular plates.</p>
+            </div>
+            <div>
+              <a href="#products" class="btn btn-dark" data-nav="products" data-i18n="home.sysCta">Browse all 19 products</a>
+            </div>
           </div>
 
           <div class="systems-layout">
-            <figure class="systems-visual">
-              <img src="assets/brand/studio-suit.jpg" alt="Studio view of a technical armored motorcycle riding suit" loading="lazy">
+            <figure class="systems-stage">
+              <div class="systems-stage-imgwrap" id="systemsStageWrap">
+                <img id="systemsStageImg" src="assets/brand/studio-suit.jpg" alt="BONZON armored riding garment and protective system" loading="lazy">
+              </div>
+              <figcaption class="systems-stage-foot">
+                <span id="systemsStageLabel" data-i18n="cat.garments">Custom Riding Garments</span>
+                <span id="systemsStageMeta" data-i18n="home.stageDefaultMeta">In-house cutting &amp; sewing</span>
+              </figcaption>
             </figure>
 
-            <div>
-              <div class="systems-list" id="homeSystemsList">
-                <button type="button" class="system-row" data-cat-jump="inserts">
-                  <span class="system-row-main">
-                    <span class="system-name" data-i18n="cat.inserts">Armor Inserts</span>
-                    <span class="system-desc" data-i18n="catDesc.inserts">Back, shoulder, elbow, knee, chest, hip &amp; tailbone</span>
-                  </span>
-                  <span class="system-right">
-                    <span class="system-count">11</span>
-                    <svg class="system-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-                  </span>
-                </button>
+            <div class="systems-list" id="homeSystemsList">
+              <button type="button" class="system-row is-preview" data-cat-jump="inserts" data-preview-img="assets/product-bz.jpg" data-preview-contain="true" data-preview-key="inserts">
+                <span class="system-row-main">
+                  <span class="system-name" data-i18n="cat.inserts">Armor Inserts</span>
+                  <span class="system-desc" data-i18n="catDesc.inserts">Back, shoulder, elbow, knee, chest, hip &amp; tailbone</span>
+                </span>
+                <span class="system-right">
+                  <span class="system-count">11</span>
+                  <svg class="system-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </span>
+              </button>
 
-                <button type="button" class="system-row" data-cat-jump="sets">
-                  <span class="system-row-main">
-                    <span class="system-name" data-i18n="cat.sets">Knee &amp; Elbow Sets</span>
-                    <span class="system-desc" data-i18n="catDesc.sets">Compression sleeves and ergonomic strap guards</span>
-                  </span>
-                  <span class="system-right">
-                    <span class="system-count">03</span>
-                    <svg class="system-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-                  </span>
-                </button>
+              <button type="button" class="system-row" data-cat-jump="sets" data-preview-img="assets/fill-detail/up-new-knee-guard-sleeve-gal2.jpg" data-preview-contain="true" data-preview-key="sets">
+                <span class="system-row-main">
+                  <span class="system-name" data-i18n="cat.sets">Knee &amp; Elbow Sets</span>
+                  <span class="system-desc" data-i18n="catDesc.sets">Compression sleeves and ergonomic strap guards</span>
+                </span>
+                <span class="system-right">
+                  <span class="system-count">03</span>
+                  <svg class="system-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </span>
+              </button>
 
-                <button type="button" class="system-row" data-cat-jump="kids">
-                  <span class="system-row-main">
-                    <span class="system-name" data-i18n="cat.kids">Kids Protective Gear</span>
-                    <span class="system-desc" data-i18n="catDesc.kids">Soft-core protection sized for balance bikes &amp; skating</span>
-                  </span>
-                  <span class="system-right">
-                    <span class="system-count">02</span>
-                    <svg class="system-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-                  </span>
-                </button>
+              <button type="button" class="system-row" data-cat-jump="kids" data-preview-img="assets/product-bz101.jpg" data-preview-contain="true" data-preview-key="kids">
+                <span class="system-row-main">
+                  <span class="system-name" data-i18n="cat.kids">Kids Gear</span>
+                  <span class="system-desc" data-i18n="catDesc.kids">Soft-core protection sized for balance bikes &amp; skating</span>
+                </span>
+                <span class="system-right">
+                  <span class="system-count">02</span>
+                  <svg class="system-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </span>
+              </button>
 
-                <button type="button" class="system-row" data-cat-jump="garments">
-                  <span class="system-row-main">
-                    <span class="system-name" data-i18n="cat.garments">Custom Riding Garments</span>
-                    <span class="system-desc" data-i18n="catDesc.garments">Armored jackets and one-piece suits cut and sewn in-house</span>
-                  </span>
-                  <span class="system-right">
-                    <span class="system-count">02</span>
-                    <svg class="system-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-                  </span>
-                </button>
+              <button type="button" class="system-row" data-cat-jump="garments" data-preview-img="assets/brand/studio-suit.jpg" data-preview-contain="false" data-preview-key="garments">
+                <span class="system-row-main">
+                  <span class="system-name" data-i18n="cat.garments">Riding Garments</span>
+                  <span class="system-desc" data-i18n="catDesc.garments">Armored jackets and one-piece suits cut and sewn in-house</span>
+                </span>
+                <span class="system-right">
+                  <span class="system-count">02</span>
+                  <svg class="system-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </span>
+              </button>
 
-                <button type="button" class="system-row" data-cat-jump="plates">
-                  <span class="system-row-main">
-                    <span class="system-name" data-i18n="cat.plates">Armor Plates</span>
-                    <span class="system-desc" data-i18n="catDesc.plates">Contoured lightweight shells and modular guard plates</span>
-                  </span>
-                  <span class="system-right">
-                    <span class="system-count">01</span>
-                    <svg class="system-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-                  </span>
-                </button>
-              </div>
-
-              <div class="systems-footer">
-                <a href="#products" class="btn btn-dark" data-nav="products" data-i18n="home.sysCta">Browse all 19 products</a>
-              </div>
+              <button type="button" class="system-row" data-cat-jump="plates" data-preview-img="assets/product-new-armor-plate.jpg" data-preview-contain="true" data-preview-key="plates">
+                <span class="system-row-main">
+                  <span class="system-name" data-i18n="cat.plates">Armor Plates</span>
+                  <span class="system-desc" data-i18n="catDesc.plates">Contoured lightweight shells and modular guard plates</span>
+                </span>
+                <span class="system-right">
+                  <span class="system-count">01</span>
+                  <svg class="system-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </span>
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Chapter 5: Manufacturing & Global Supply -->
-      <section class="chapter-obsidian">
+      <!-- Chapter 5: Curated Flagship Lineup (6 Real Models on Borderless Plinths) -->
+      <section class="chapter-flagship">
         <div class="container">
-          <div class="factory-split">
-            <div class="factory-copy">
-              <h2 class="section-title" data-i18n="home.facTitle">Direct from Hanzhong, supplied worldwide.</h2>
-              <p class="section-lead" data-i18n="home.facLead">Founded in July 2020, Hanzhong Bangzhuo Technology unites PU material moulding, garment pattern cutting, and industrial sewing under one roof—supporting small trial runs through scaled private-label programs.</p>
-              <div class="chapter-cta-row">
-                <a href="#contact" class="btn btn-white" data-nav="contact" data-i18n="home.facCtaQuote">Start an Inquiry</a>
-                <a href="#factory" class="btn btn-ghost-inv" data-nav="factory" data-i18n="home.facCtaTour">Tour the Factory</a>
+          <div class="section-bar-head">
+            <div>
+              <h2 class="section-title" data-i18n="home.flagTitle">Selected production models.</h2>
+              <p class="section-lead" data-i18n="home.flagLead">Six representative factory-direct SKUs ready for immediate sample orders or custom private-label adaptation.</p>
+            </div>
+            <div>
+              <a href="#products" class="text-link" data-nav="products">
+                <span data-i18n="home.flagLink">View complete 19-model catalog</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="flagship-grid" id="homeFlagshipGrid"></div>
+        </div>
+      </section>
+
+      <!-- Chapter 6: Full-Bleed 50/50 Manufacturing Split + Real Workshop Strip -->
+      <section class="chapter-obsidian">
+        <div class="mfg-split">
+          <div class="mfg-media">
+            <img src="assets/brand/macro-core.jpg" alt="Macro detail of amber slow-rebound hexagonal PU armor elastomer on slate" loading="lazy">
+          </div>
+
+          <div class="mfg-content">
+            <h2 class="section-title" data-i18n="home.facTitle">Direct from Hanzhong, supplied worldwide.</h2>
+            <p class="section-lead" data-i18n="home.facLead">Founded in July 2020, Hanzhong Bangzhuo Technology unites PU material moulding, garment pattern cutting, and industrial sewing under one roof—supporting small trial runs through scaled private-label programs.</p>
+
+            <div class="oem-cap-list">
+              <div class="oem-cap-item" data-i18n="home.cap1">Custom aluminum mold geometry</div>
+              <div class="oem-cap-item" data-i18n="home.cap2">Tuned hardness &amp; thickness</div>
+              <div class="oem-cap-item" data-i18n="home.cap3">Embossed logo &amp; retail packing</div>
+              <div class="oem-cap-item" data-i18n="home.cap4">In-house cutting &amp; garment sewing</div>
+            </div>
+
+            <div class="metrics-compact">
+              <div>
+                <div class="metric-val">2020</div>
+                <div class="metric-label" data-i18n="home.m1">Founded in Hanzhong, Shaanxi</div>
+              </div>
+              <div>
+                <div class="metric-val" data-i18n="home.m2v">15 Days</div>
+                <div class="metric-label" data-i18n="home.m2">Typical OEM sample cycle</div>
+              </div>
+              <div>
+                <div class="metric-val">19</div>
+                <div class="metric-label" data-i18n="home.m3">Stock &amp; custom product models</div>
+              </div>
+              <div>
+                <div class="metric-val">6</div>
+                <div class="metric-label" data-i18n="home.m4">Global export regions served</div>
               </div>
             </div>
 
-            <figure class="factory-macro">
-              <img src="assets/brand/macro-core.jpg" alt="Macro detail of amber slow-rebound hexagonal PU armor elastomer on slate" loading="lazy">
-            </figure>
+            <div class="chapter-cta-row">
+              <a href="#contact" class="btn btn-white" data-nav="contact" data-i18n="home.facCtaQuote">Start an Inquiry</a>
+              <a href="#factory" class="btn btn-ghost-inv" data-nav="factory" data-i18n="home.facCtaTour">Tour the Factory</a>
+            </div>
           </div>
+        </div>
 
-          <div class="metrics-band">
-            <div>
-              <div class="metric-val">2020</div>
-              <div class="metric-label" data-i18n="home.m1">Founded in Hanzhong, Shaanxi</div>
+        <div class="workshop-strip">
+          <div class="container">
+            <div class="workshop-head">
+              <h3 data-i18n="home.wsTitle">Inside our Hanzhong manufacturing floor</h3>
+              <a href="#factory" class="text-link" style="color: var(--text-inv-muted);" data-nav="factory">
+                <span data-i18n="home.wsLink">Factory profile &amp; live video tour</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
             </div>
-            <div>
-              <div class="metric-val" data-i18n="home.m2v">15 Days</div>
-              <div class="metric-label" data-i18n="home.m2">Typical OEM sample cycle</div>
-            </div>
-            <div>
-              <div class="metric-val">19</div>
-              <div class="metric-label" data-i18n="home.m3">Stock &amp; custom product models</div>
-            </div>
-            <div>
-              <div class="metric-val">6</div>
-              <div class="metric-label" data-i18n="home.m4">Global export regions served</div>
+
+            <div class="workshop-grid">
+              <figure class="workshop-tile">
+                <img src="assets/armor-jackets-and-riding-suits.jpg" alt="Hanzhong manufacturing plant exterior" loading="lazy">
+                <figcaption data-i18n="factory.cap1">Manufacturing facility &amp; logistics bay</figcaption>
+              </figure>
+              <figure class="workshop-tile">
+                <img src="assets/img-14.jpg" alt="Industrial sewing floor and fabric storage" loading="lazy">
+                <figcaption data-i18n="factory.cap2">Industrial sewing floor &amp; fabric inventory</figcaption>
+              </figure>
+              <figure class="workshop-tile">
+                <img src="assets/img-13.jpg" alt="Protective gear batch assembly line" loading="lazy">
+                <figcaption data-i18n="factory.cap3">Batch assembly line for protective gear</figcaption>
+              </figure>
+              <figure class="workshop-tile">
+                <img src="assets/img-9.jpg" alt="Pattern cutting table" loading="lazy">
+                <figcaption data-i18n="factory.cap5">Manual pattern layout &amp; precision cutting</figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -295,13 +434,18 @@
     </section>
 
     <!-- ===================================================================
-         VIEW 2: PRODUCT CATALOG (#products)
+         VIEW 2: STREAMLINED STUDIO PRODUCT CATALOG (#products)
          =================================================================== -->
     <section class="view" id="view-products" data-view="products">
-      <div class="page-hero page-hero-light">
+      <div class="catalog-header">
         <div class="container">
-          <h1 class="page-title" data-i18n="products.title">Product Catalog</h1>
-          <p class="page-sub" data-i18n="products.sub">All 19 factory-direct models available for sample evaluation, wholesale supply, and private-label OEM customization.</p>
+          <div class="catalog-header-row">
+            <div class="catalog-title-wrap">
+              <h1 class="page-title" data-i18n="products.title">Products</h1>
+              <span class="catalog-total-sup" id="catalogTotalSup">19</span>
+            </div>
+            <p class="catalog-header-sub" data-i18n="products.sub">Factory-direct armor inserts, protective sets, youth gear, and custom riding garments available for trial orders and private-label OEM.</p>
+          </div>
         </div>
       </div>
 
@@ -310,14 +454,17 @@
           <div class="catalog-toolbar-inner">
             <div class="cat-scroll" id="catTabs" role="tablist" aria-label="Product categories"></div>
 
-            <div class="search-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-              </svg>
-              <input type="search" id="catalogSearch" class="search-input" autocomplete="off" data-i18n-placeholder="products.searchPlaceholder" placeholder="Search model, zone, or spec...">
-              <button type="button" id="catalogSearchClear" class="search-clear" aria-label="Clear search" hidden>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-              </button>
+            <div class="toolbar-controls">
+              <button type="button" class="patent-filter-btn" id="patentFilterBtn" aria-pressed="false" data-i18n="products.patentOnly">Patented</button>
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+                </svg>
+                <input type="search" id="catalogSearch" class="search-input" autocomplete="off" data-i18n-placeholder="products.searchPlaceholder" placeholder="Search model or spec...">
+                <button type="button" id="catalogSearchClear" class="search-clear" aria-label="Clear search" hidden>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -325,14 +472,15 @@
 
       <div class="catalog-body">
         <div class="container">
-          <div class="catalog-meta-bar">
-            <span id="catalogCountText"></span>
-            <span data-i18n="products.complianceShort">D3O-style PU core · Not D3O® branded</span>
-          </div>
           <div class="product-grid" id="productGrid"></div>
           <div class="empty-state" id="catalogEmpty" hidden>
             <p data-i18n="products.empty">No matching products found.</p>
             <button type="button" class="btn btn-dark btn-sm" id="resetCatalogBtn" data-i18n="products.reset">Show all products</button>
+          </div>
+
+          <div class="catalog-footnote">
+            <span id="catalogCountText"></span>
+            <span data-i18n="products.complianceShort">D3O-style slow-rebound PU core · Not D3O® branded</span>
           </div>
         </div>
       </div>
@@ -786,17 +934,13 @@
     </div>
   </footer>
 
-  <!-- =====================================================================
-       FLOATING INQUIRY BAR (Appears on #products when basket has items)
-       ===================================================================== -->
+  <!-- Floating Inquiry Bar on #products -->
   <div class="floating-basket-bar" id="floatingBasketBar" hidden>
     <span id="floatingBasketText"></span>
     <button type="button" class="btn btn-white btn-sm" id="floatingReviewBtn" data-i18n="basket.review">Review</button>
   </div>
 
-  <!-- =====================================================================
-       PRODUCT DETAIL SHEET (Mobile Native Bottom Sheet / Desktop Studio Modal)
-       ===================================================================== -->
+  <!-- Product Detail Sheet (Mobile Native Bottom Sheet / Desktop Wide Modal) -->
   <div class="sheet-backdrop" id="productSheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
     <div class="product-sheet">
       <div class="sheet-header">
@@ -819,6 +963,7 @@
             <h2 class="sheet-title" id="sheetTitle"></h2>
             <p class="sheet-fullname" id="sheetFullName"></p>
 
+            <div class="oem-chips" id="sheetOemChips"></div>
             <div id="sheetVariants"></div>
             <dl class="sheet-specs" id="sheetSpecs"></dl>
 
@@ -837,9 +982,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       INQUIRY BASKET DRAWER
-       ===================================================================== -->
+  <!-- Inquiry Basket Drawer -->
   <div class="drawer-backdrop" id="basketBackdrop" role="dialog" aria-modal="true" aria-labelledby="basketDrawerTitle" hidden>
     <div class="basket-drawer">
       <div class="drawer-head">
@@ -855,6 +998,21 @@
         <button type="button" class="btn btn-dark" id="basketGoContactBtn" data-i18n="basket.goContact">Proceed to Quote Form</button>
         <button type="button" class="btn btn-ghost" id="basketSendWaBtn" data-i18n="basket.sendWa">Send List via WhatsApp</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Cold-Test Inline Video Modal -->
+  <div class="video-modal-backdrop" id="coldVideoModal" role="dialog" aria-modal="true" aria-label="Freezer bend test video" hidden>
+    <div class="video-modal-card">
+      <div class="video-modal-head">
+        <span data-i18n="tech.vidCaption">Unedited factory footage · Freezer flexibility check</span>
+        <button type="button" class="icon-btn" id="closeColdVideoBtn" aria-label="Close video" style="color: var(--white);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <video id="coldVideoPlayer" controls playsinline preload="none" poster="assets/brand/material-flex.jpg">
+        <source src="assets/hero-video.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
 
